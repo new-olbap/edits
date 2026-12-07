@@ -1,9 +1,9 @@
 """Edit « typo » : copie du style de la réf. 8 (photos N&B qui s'empilent sur fond gris, lettres géantes qui se
 construisent sur le rythme, phrases mot par mot), avec Eris. Mêmes instants que l'original, mesurés image par image.
 
-    python3 edits/monter_typo.py sortie.mp4
+    python3 monter_typo.py sortie.mp4
 
-Médias dans edits/medias/ (non versionné) : edit1.jpg … edit24.jpg et typo.mp3 (le son de la réf. 8).
+Médias dans medias/ (non versionné) : edit1.jpg … edit24.jpg et typo.mp3 (le son de la réf. 8).
 """
 import bisect, math, subprocess, sys
 from pathlib import Path

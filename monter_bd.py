@@ -1,9 +1,9 @@
 """Edit « BD » : copie du style de la réf. 6 (planches noir et blanc très contrastées, alternance sombre / très clair,
 une seule image qui passe en rouge et bleu nuit, fin au noir), avec Eris. Instants mesurés sur l'original.
 
-    python3 edits/monter_bd.py sortie.mp4
+    python3 monter_bd.py sortie.mp4
 
-Médias dans edits/medias/ (non versionné) : edit*.jpg et bd.mp3 (le son de la réf. 6).
+Médias dans medias/ (non versionné) : edit*.jpg et bd.mp3 (le son de la réf. 6).
 """
 import bisect, math, subprocess, sys
 from pathlib import Path

@@ -1,9 +1,9 @@
 """Edit « mix » : enchaîne les passages des edits qui ont plu — photos empilées + ERIS qui se construit (typo),
 citations serif sur images lumineuses, liste qui défile, dictionnaire, carton noir (biographie). Musique de la réf. 7.
 
-    python3 edits/monter_mix.py sortie.mp4
+    python3 monter_mix.py sortie.mp4
 
-Médias dans edits/medias/ (non versionné) : edit1.jpg … edit23.jpg et musique.mp3.
+Médias dans medias/ (non versionné) : edit1.jpg … edit23.jpg et musique.mp3.
 """
 import bisect, math, subprocess, sys
 from pathlib import Path

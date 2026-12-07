@@ -1,0 +1,4 @@
+# Images et sons des edits : restent sur le PC, pas sur GitHub (dépôt public)
+medias/
+__pycache__/
+*.mp4

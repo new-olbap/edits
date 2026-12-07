@@ -1,9 +1,9 @@
 """Edit « haters » : copie du mème de la réf. 2 (« *MT haters* » + commentaires, paroles mot par mot, fondus enchaînés,
 nuage « fiction » à la fin), version Eris. Instants mesurés sur l'original.
 
-    python3 edits/monter_haters.py sortie.mp4
+    python3 monter_haters.py sortie.mp4
 
-Médias dans edits/medias/ (non versionné) : edit*.jpg, solo10.jpg (nuage « fiction ») et haters.mp3 (le son de la réf. 2).
+Médias dans medias/ (non versionné) : edit*.jpg, solo10.jpg (nuage « fiction ») et haters.mp3 (le son de la réf. 2).
 Les commentaires sont inventés et anonymes (pas de vrais comptes).
 """
 import bisect, math, subprocess, sys

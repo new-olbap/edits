@@ -1,6 +1,6 @@
 """Anime une image fixe : les cheveux rouges ondulent comme dans le vent (illusion, pas une vraie animation).
 
-    python3 edits/animer_image.py edit14.jpg sortie.mp4 [durée] [force]
+    python3 animer_image.py edit14.jpg sortie.mp4 [durée] [force]
 
 Principe : masque des cheveux par la couleur (rouge/orange saturé), on enlève les petites taches (yeux),
 puis on déplace les pixels du masque avec des ondes qui avancent dans le temps.

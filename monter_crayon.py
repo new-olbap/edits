@@ -1,9 +1,9 @@
 """Edit « crayon » : copie du style de la réf. 5 (volets qui glissent, panoramique vers les pieds, titre gribouillé qui
 clignote), avec Eris en couleur sur une texture de papier. Instants mesurés sur l'original.
 
-    python3 edits/monter_crayon.py sortie.mp4
+    python3 monter_crayon.py sortie.mp4
 
-Médias dans edits/medias/ (non versionné) : edit*.jpg et crayon.mp3 (le son de la réf. 5).
+Médias dans medias/ (non versionné) : edit*.jpg et crayon.mp3 (le son de la réf. 5).
 """
 import bisect, math, subprocess, sys
 from pathlib import Path

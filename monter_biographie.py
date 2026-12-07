@@ -1,9 +1,9 @@
 """Edit « biographie » (copie du style de la réf. 3 de STYLES.md) : citations, nuage de mots, fiches, dictionnaire,
 liste de points forts qui défile à gauche, carton final. Mêmes instants de coupe que l'original.
 
-    python3 edits/monter_biographie.py sortie.mp4
+    python3 monter_biographie.py sortie.mp4
 
-Médias dans edits/medias/ (non versionné) : edit1.jpg … edit24.jpg et biographie.mp3 (le son de la réf. 3).
+Médias dans medias/ (non versionné) : edit1.jpg … edit24.jpg et biographie.mp3 (le son de la réf. 3).
 """
 import bisect, math, subprocess, sys
 from pathlib import Path

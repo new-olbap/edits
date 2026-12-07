@@ -1,9 +1,9 @@
 """Edit « fiche » : dossier de personnage façon jeu vidéo. Écriture machine, chargement, puis sur le drop la fiche
 d'Eris apparaît ; les stats se remplissent sur chaque kick, la photo change à chaque kick, et le rang tombe à la fin.
 
-    python3 edits/monter_fiche.py sortie.mp4
+    python3 monter_fiche.py sortie.mp4
 
-Médias dans edits/medias/ (non versionné) : edit*.jpg et musique.mp3 (son de la réf. 7).
+Médias dans medias/ (non versionné) : edit*.jpg et musique.mp3 (son de la réf. 7).
 """
 import bisect, math, subprocess, sys
 from pathlib import Path

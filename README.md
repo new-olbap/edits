@@ -1,2 +1,37 @@
 # edits
+
 Montage automatique d'edits vidéo (1080×1080, 60 i/s) à partir d'images et d'un son : coupes calées sur les battements, étalonnage ciné, texte 3D, effets différents à chaque coupe. Scripts Python + FFmpeg.
+
+## Les edits
+
+| Script | Style |
+| --- | --- |
+| `monter_edit.py` | L'edit de base, avec toute la palette d'effets (voir [STYLES.md](STYLES.md)) |
+| `monter_typo.py` | Photos empilées, nom qui se construit, phrases mot par mot |
+| `monter_solo.py` | Illustrations, compteur de personnages, nuage « fiction » |
+| `monter_haters.py` | Mème avec commentaires façon TikTok |
+| `monter_biographie.py` | Biographie d'un personnage en photos |
+| `monter_crayon.py` | Dessins au crayon, très peu de coupes |
+| `monter_bd.py` | BD noir et blanc |
+| `monter_fiche.py` | Fiche de personnage façon jeu vidéo |
+| `monter_mix.py` | Enchaîne les passages des edits aimés |
+| `animer_image.py` | Anime une image fixe (cheveux dans le vent) |
+
+[STYLES.md](STYLES.md) garde le catalogue des styles analysés, ce qui marche et ce qui ne marche pas.
+
+## Utilisation
+
+Il faut Python 3, FFmpeg, et les modules `numpy` et `Pillow` :
+
+```
+pip install numpy pillow
+```
+
+Les images et le son vont dans le dossier `medias/`, à côté des scripts. Ce dossier n'est jamais envoyé sur GitHub : les médias restent sur ton ordinateur.
+
+```
+python3 monter_edit.py sortie.mp4               # monte l'edit
+python3 monter_edit.py --battements son.mp3     # trouve les battements d'un nouveau son
+```
+
+Chaque script dit en tête de fichier quels médias il attend.

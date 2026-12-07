@@ -1,9 +1,9 @@
 # Catalogue de styles d'edits
 
 Ce fichier garde en mémoire les styles d'edits analysés et les effets disponibles dans `monter_edit.py`.
-Pour une prochaine session : « lis `edits/STYLES.md` et fais un edit avec ces images ».
+Pour une prochaine session : « lis `STYLES.md` et fais un edit avec ces images ».
 
-Les médias (images, son) vont dans `edits/medias/`, qui n'est pas envoyé sur GitHub (dépôt public).
+Les médias (images, son) vont dans `medias/`, qui n'est pas envoyé sur GitHub (dépôt public).
 Seules des descriptions sont stockées ici, jamais les vidéos des autres créateurs.
 
 ---
@@ -17,7 +17,7 @@ Seules des descriptions sont stockées ici, jamais les vidéos des autres créat
 - ✅ **L'intro « photos empilées sur fond gris »** (v6) : très appréciée. Photos **grandes**, peu de vide autour.
 - ✅ Après le drop, garder ce même langage (grandes photos qui arrivent l'une sur l'autre) : on comprend ce qui se passe.
 - 💬 Retour d'un spectateur sur l'edit biographie publié : « mets des clips animés, même courts, ça rend la vidéo 100 % meilleure ».
-  → Prochains edits : mélanger photos et extraits animés de l'anime (fournis par l'utilisateur dans `edits/medias/`).
+  → Prochains edits : mélanger photos et extraits animés de l'anime (fournis par l'utilisateur dans `medias/`).
 - ❌ Les couleurs inversées / négatifs / dessin au trait blanc sur noir.
 - ❌ Les balayages de couleur / faisceaux de lumière avec petites animations.
 - ❌ Trop de chaos en même temps : glitchs + stroboscope + négatifs + vibrations = « le bordel ».
@@ -148,18 +148,18 @@ Mème de 7,9 s : « *Eris haters* » sur 6 images avec un faux commentaire anony
 
 ❌ **N'a pas plu** (« ça rend pas très bien ») : le noir et blanc éteint les cheveux rouges d'Eris.
 
-Son de la réf. 6 dans `edits/medias/bd.mp3`, format carré, 12 s. 10 images en noir et blanc de BD très contrasté,
+Son de la réf. 6 dans `medias/bd.mp3`, format carré, 12 s. 10 images en noir et blanc de BD très contrasté,
 alternance sombre / très clair, la même image passe en rouge et bleu nuit (8,13 s), sortie du noir à 10 s, fin au noir.
 
 ## Edit « solo » (copie de la réf. 1) — `monter_solo.py`
 
-Son de la réf. 1 dans `edits/medias/solo.mp3`, format carré, 19 s. Images délavées et lumineuses, sous-titres des
+Son de la réf. 1 dans `medias/solo.mp3`, format carré, 19 s. Images délavées et lumineuses, sous-titres des
 paroles mot par mot dans une boîte noire, compteur -1 … -15 où chaque image sort du blanc. Nuage de mots de l'original
 remplacé par une image (le nuage n'avait pas plu), aucun zoom animé.
 
 ## Edit « typo » (copie de la réf. 8) — `monter_typo.py` — « c'est incroyable »
 
-Son de la réf. 8 dans `edits/medias/typo.mp3`, format 16:9. Instants mesurés image par image sur l'original :
+Son de la réf. 8 dans `medias/typo.mp3`, format 16:9. Instants mesurés image par image sur l'original :
 photos N&B (sauf le rouge des cheveux) qui s'empilent sur fond gris (0–3,8 s), ERIS qui se construit lettre par lettre
 4 fois (3,9–7,2 s), phrase mot par mot alignée à droite (7,6–9,1 s), ERIS une dernière fois (9,5–10,7 s),
 phrase alignée à gauche (10,7 s → fin, tenue 1,5 s après la musique). Watermark gris foncé en haut à droite.
@@ -170,7 +170,7 @@ phrase alignée à gauche (10,7 s → fin, tenue 1,5 s après la musique). Water
 ## Edit « biographie » (copie de la réf. 3) — `monter_biographie.py`
 
 L'utilisateur adore ce style : biographie, petits textes qui apparaissent, liste de points forts à gauche.
-Son de la réf. 3 dans `edits/medias/biographie.mp3`. Mêmes instants de coupe que l'original (16,45 s) :
+Son de la réf. 3 dans `medias/biographie.mp3`. Mêmes instants de coupe que l'original (16,45 s) :
 
 | Temps | Plan |
 |---|---|
@@ -186,7 +186,7 @@ Pas de faisceaux, d'étincelles ni de balayages de couleur (« le swipe de coule
 ## Recette actuelle (edit Eris v9, 33 s, musique de la réf. 7)
 
 Musique : 0–4,2 s montée douce, drop à 4,23 s (kick toutes les ~0,62 s), accalmie 24–28 s, 2e drop à 28,7 s.
-Le fichier son va dans `edits/medias/musique.mp3`. Partout après le drop : `pouls_camera` + caméra 3D qui pivote.
+Le fichier son va dans `medias/musique.mp3`. Partout après le drop : `pouls_camera` + caméra 3D qui pivote.
 
 | Chapitre | Rythme | Style | Inspiré de |
 |---|---|---|---|
@@ -202,5 +202,5 @@ Le fichier son va dans `edits/medias/musique.mp3`. Partout après le drop : `pou
 
 Les autres effets de la palette restent disponibles dans le code mais ne sont plus utilisés.
 
-Pour un autre son : `python3 edits/monter_edit.py --battements edits/medias/son.mp3`, recopier la liste dans `BEATS`,
+Pour un autre son : `python3 monter_edit.py --battements medias/son.mp3`, recopier la liste dans `BEATS`,
 puis placer `MONTEE`, `DROP`, `RAMPE`, `CLIMAX`, `OUTRO` sur les bons battements.

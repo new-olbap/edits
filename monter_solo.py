@@ -1,9 +1,9 @@
 """Edit « solo » : copie du style de la réf. 1 (images très lumineuses, sous-titres mot par mot dans une boîte noire,
 compteur -1 … -15 où chaque image sort du blanc), avec Eris. Instants mesurés sur l'original.
 
-    python3 edits/monter_solo.py sortie.mp4
+    python3 monter_solo.py sortie.mp4
 
-Médias dans edits/medias/ (non versionné) : edit1.jpg … edit24.jpg, solo1.jpg … solo16.jpg et solo.mp3 (le son de la réf. 1).
+Médias dans medias/ (non versionné) : edit1.jpg … edit24.jpg, solo1.jpg … solo16.jpg et solo.mp3 (le son de la réf. 1).
 """
 import bisect, math, subprocess, sys
 from pathlib import Path

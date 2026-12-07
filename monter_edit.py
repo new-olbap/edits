@@ -1,10 +1,10 @@
 """Monte un edit 1080x1080 à 60 i/s à partir d'images et d'un son (voir STYLES.md pour les effets et la recette).
 
 Utilisation :
-    python3 edits/monter_edit.py sortie.mp4              -> monte l'edit
-    python3 edits/monter_edit.py --battements son.mp3    -> affiche les battements d'un nouveau son, à recopier dans BEATS
+    python3 monter_edit.py sortie.mp4              -> monte l'edit
+    python3 monter_edit.py --battements son.mp3    -> affiche les battements d'un nouveau son, à recopier dans BEATS
 
-Les médias (images + son) vont dans edits/medias/ : ce dossier n'est pas envoyé sur GitHub.
+Les médias (images + son) vont dans medias/ : ce dossier n'est pas envoyé sur GitHub.
 """
 import bisect, math, random, subprocess, sys
 from pathlib import Path
@@ -37,13 +37,13 @@ T, FPS, FIN = 1080, 60, 33.2
 POLICE = '/usr/share/fonts/opentype/inter/InterDisplay-Black.otf'
 POLICE_FINE = '/usr/share/fonts/opentype/inter/Inter-SemiBold.otf'
 
-# (fichier dans edits/medias/, centre du cadrage x, y entre 0 et 1 : où est le visage)
+# (fichier dans medias/, centre du cadrage x, y entre 0 et 1 : où est le visage)
 IMAGES = [
     ('edit1.jpg', .5, .3), ('edit2.jpg', .5, .45), ('edit3.jpg', .5, .2), ('edit4.jpg', .5, .4), ('edit5.jpg', .4, .45),
     ('edit6.jpg', .5, .4), ('edit7.jpg', .5, .45), ('edit8.jpg', .5, .4), ('edit9.jpg', .5, .45),
 ]
 
-# ---------- Rythme : kicks de la musique (python3 edits/monter_edit.py --battements ...), puis les chapitres ----------
+# ---------- Rythme : kicks de la musique (python3 monter_edit.py --battements ...), puis les chapitres ----------
 KICKS = [0.46, 0.93, 1.39, 2.32, 2.83, 3.44, 4.23, 4.88, 5.48, 6.08, 6.73, 7.34, 7.99, 8.59, 9.24, 9.89, 10.5, 11.1, 11.75, 12.35, 13.0,
          14.26, 14.91, 15.51, 16.11, 16.76, 17.37, 18.02, 18.62, 19.27, 19.88, 20.53, 21.13, 21.78, 22.38, 23.03,
          28.7, 29.3, 29.91, 30.56, 31.16, 31.81, 32.42]
