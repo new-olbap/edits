@@ -80,6 +80,15 @@ Chiffres mesurés : coupes détectées automatiquement (changement de plan), ima
 - **Lettres géantes qui se construisent sur le rythme** : I → IL → ILM → ILMB.
 - Paroles qui s'écrivent **mot par mot**, en grosses capitales, alignées à gauche ou à droite.
 
+### Réf. 9 — « WORST WIFE » / « SHE IS THE BEST » (21 s, ~5 coupes/s au début)
+- Illustrations **délavées**, une par battement (~0,2 s), immobiles ; chaque coupe est une **traînée de flou** de 0,1 s
+  dans une direction différente, presque blanche.
+- Petite **légende dans une boîte noire** au centre, en capitales italiques : la critique en blanc (« WORST WIFE »,
+  « SHE ABANDONED RUDEUS ») coupée par la **vérité en rouge** (« SHE IS THE BEST », « JUST READ THE NOVEL »).
+- Rafale (une image tous les 0,1 s), retour à l'image d'ouverture, « JUST UNDERSTANDS ERIS » qui **grandit en 3D**.
+- 2e partie : extraits animés, passages **jaune feu**, **rose**, **bleu nuit**, image suivante en **encart** au centre,
+  fin au blanc puis au noir.
+
 ### Vidéo de départ (15 s)
 - Mème « LARP » : une image par battement (~0,32 s), montée de 1,4 s puis passage intense.
 
@@ -166,6 +175,20 @@ phrase alignée à gauche (10,7 s → fin, tenue 1,5 s après la musique). Water
 
 **Leçon : copier fidèlement un edit de référence (structure + instants mesurés) marche bien mieux qu'inventer.**
 ❌ Animer une image fixe (cheveux dans le vent par déformation) : abandonné, « rien ne bouge, que le visage ».
+
+## Edit « ironie » (copie de la réf. 9) — `monter_ironie.py`
+
+Son de la réf. 9 dans `medias/ironie.mp3`, format carré, 21,6 s. Mêmes instants de coupe que l'original :
+
+| Temps | Plan |
+|---|---|
+| 0 → 7,3 s | 34 images délavées, traînées de flou ; « WORST WIFE », « SHE IS THE BEST » rouge (2,0 s), « SHE ABANDONED RUDEUS » (2,7 s), « JUST READ THE NOVEL » rouge (4,6 s), « RUDEUS DIDN'T DESERVE IT » (5,27 s) |
+| 7,3 → 9,3 s | rafale, une image tous les 0,1 s |
+| 9,3 → 10,4 s | images du début, « JUST UNDERSTANDS ERIS » qui grandit en 3D à 9,85 s |
+| 10,4 → 20,8 s | 22 plans qui avancent doucement, jaune (11,5 / 15,9 s), bleu nuit (17,0 / 18,7 s), rose (17,6 s), encarts (14,65 / 18,45 s) |
+| 20,8 s → fin | blanc, puis noir |
+
+L'original a de vrais extraits animés dans la 2e partie : on peut les remplacer par des clips si on en a.
 
 ## Edit « biographie » (copie de la réf. 3) — `monter_biographie.py`
 

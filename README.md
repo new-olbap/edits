@@ -14,6 +14,7 @@ Montage automatique d'edits vidéo (1080×1080, 60 i/s) à partir d'images et d'
 | `monter_crayon.py` | Dessins au crayon, très peu de coupes |
 | `monter_bd.py` | BD noir et blanc |
 | `monter_fiche.py` | Fiche de personnage façon jeu vidéo |
+| `monter_ironie.py` | Légendes « WORST WIFE » / vérité en rouge, coupes en traînées de flou |
 | `monter_mix.py` | Enchaîne les passages des edits aimés |
 | `animer_image.py` | Anime une image fixe (cheveux dans le vent) |
 
