@@ -196,6 +196,8 @@ v2 : moins délavé, traînées presque sans blanc, après-drop sur le rythme (l
 (images à fond blanc + flash blanc final), après-drop « un peu mieux mais bon ».
 v3 : légende mot par mot en rouge, images à fond blanc écartées automatiquement (`BLANC_MAX`), fin directement au noir,
 une coupe en traînée par battement après le drop.
+v3 : « pas mal ». ❌ les zooms visaient le décor : v4 cadre et zoome sur la tête (table `VISAGES`, gros plan ×1,8).
+Retirées aussi : l'image au mur de briques à points blancs et celle avec un cadre blanc (« gros carrés blancs »).
 
 ## Edit « biographie » (copie de la réf. 3) — `monter_biographie.py`
 

@@ -43,18 +43,28 @@ ENCARTS = [(15.52, .17), (18.19, .17)]  # l'image suivante apparaît d'abord dan
 _cache, S = {}, 1600  # sources gardées en 1600 px pour les gros plans
 
 
+# Centre du visage d'Eris dans chaque image (fraction de largeur, de hauteur), repéré à l'œil.
+# shortcut: table à la main, une nouvelle image sans entrée vise (.5, .35) ; l'ajouter ici pour bien cadrer la tête.
+VISAGES = {1: (.71, .39), 4: (.54, .33), 5: (.57, .23), 6: (.50, .40), 7: (.36, .24), 8: (.54, .48), 9: (.33, .31),
+           10: (.47, .37), 11: (.53, .49), 12: (.41, .22), 13: (.49, .37), 15: (.62, .33), 16: (.62, .30), 17: (.52, .19),
+           18: (.46, .38), 19: (.34, .52), 20: (.42, .42), 21: (.57, .50), 23: (.53, .36)}
+
+
 def source(i):
+    """Carré centré sur le visage (autant que l'image le permet), et position du visage dans ce carré."""
     if i not in _cache:
         im = Image.open(MEDIAS / f'edit{i}.jpg').convert('RGB')
         w, h = im.size
         c = min(w, h)
-        x0, y0 = (w - c) / 2, min(max(.4 * h - c / 2, 0), h - c)  # carré, un peu vers le haut (visages)
-        _cache[i] = im.crop((round(x0), round(y0), round(x0 + c), round(y0 + c))).resize((S, S), Image.LANCZOS)
+        fx, fy = VISAGES.get(i, (.5, .35))
+        x0, y0 = min(max(fx * w - c / 2, 0), w - c), min(max(fy * h - c / 2, 0), h - c)
+        carre = im.crop((round(x0), round(y0), round(x0 + c), round(y0 + c))).resize((S, S), Image.LANCZOS)
+        _cache[i] = carre, (fx * w - x0) / c, (fy * h - y0) / c
     return _cache[i]
 
 
 def blancheur(i):
-    return float((np.asarray(source(i).resize((200, 200)), np.float32).min(2) > 215).mean())
+    return float((np.asarray(source(i)[0].resize((200, 200)), np.float32).min(2) > 215).mean())
 
 
 ORDRE = [i for i in sorted(int(p.stem[4:]) for p in MEDIAS.glob('edit*.jpg')) if blancheur(i) <= BLANC_MAX]
@@ -98,14 +108,14 @@ def boite(img, texte, coul):
 
 def plan(k, t):
     debut, _, i, style = PLANS[k]
-    zoom, fy, d = 1, .5, max(0, t - debut)
-    if style == '2':  # 1er temps plan large, 2e temps gros plan ; coup de zoom sur chaque battement
+    carre, u, v = source(i)
+    zoom, d = 1, max(0, t - debut)
+    if style == '2':  # 1er temps plan large, 2e temps gros plan sur la tête ; coup de zoom sur chaque battement
         gros = (k - len(COUPES_1)) % 2
-        zoom = (1.45 if gros else 1) + .1 * d + .07 * math.exp(-d / .08)
-        fy = .36 if gros else .45
-    c = S / zoom
-    y0 = min(max(fy * S - c / 2, 0), S - c)
-    im = source(i).resize((T, T), Image.BILINEAR, box=((S - c) / 2, y0, (S + c) / 2, y0 + c))
+        zoom = (1.8 if gros else 1) + .12 * d + .07 * math.exp(-d / .08)
+    c = S / zoom  # le cadre vise toujours le visage
+    x0, y0 = min(max(u * S - c / 2, 0), S - c), min(max(v * S - c / 2, 0), S - c)
+    im = carre.resize((T, T), Image.BILINEAR, box=(x0, y0, x0 + c, y0 + c))
     img = couleur(np.asarray(im, np.float32), style)
     _, texte, coul = LEGENDES[bisect.bisect_right([l[0] for l in LEGENDES], t) - 1]
     return boite(img, texte, coul) if texte else img
