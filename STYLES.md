@@ -185,7 +185,7 @@ Son de la réf. 9 dans `medias/ironie.mp3`, format carré, 21,6 s. Mêmes instan
 | 0 → 7,3 s | 34 images délavées, traînées de flou ; « WORST WIFE », « SHE IS THE BEST » rouge (2,0 s), « SHE ABANDONED RUDEUS » (2,7 s), « JUST READ THE NOVEL » rouge (4,6 s), « RUDEUS DIDN'T DESERVE IT » (5,27 s) |
 | 7,3 → 9,3 s | rafale, une image tous les 0,1 s |
 | 9,3 → 10,36 s | images du début, « JUST UNDERSTANDS ERIS » mot par mot, en rouge dans la boîte noire |
-| 10,36 → 20,8 s drop | une coupe en traînée par battement (1/3 s) : plan large puis gros plan de la même image, coup de zoom, couleurs vives, 2 encarts |
+| 10,36 → 20,8 s drop | une coupe en traînée par battement (1/3 s) : plan large puis gros plan de la même image, coup de zoom, couleurs vives, 5 carrés qui grandissent jusqu'à la tête |
 | 20,8 s → fin | noir |
 
 L'original a de vrais extraits animés dans la 2e partie : on peut les remplacer par des clips si on en a.
@@ -198,6 +198,8 @@ v3 : légende mot par mot en rouge, images à fond blanc écartées automatiquem
 une coupe en traînée par battement après le drop.
 v3 : « pas mal ». ❌ les zooms visaient le décor : v4 cadre et zoome sur la tête (table `VISAGES`, gros plan ×1,8).
 Retirées aussi : l'image au mur de briques à points blancs et celle avec un cadre blanc (« gros carrés blancs »).
+✅ Aimé : le **carré** au centre avec la tête de l'image suivante, puis la tête qui grandit (« ça met plus de diversité »).
+v5 : 5 carrés après le drop (`AVEC_CARRE`), le carré grandit jusqu'au plein écran sur le gros plan de la tête.
 
 ## Edit « biographie » (copie de la réf. 3) — `monter_biographie.py`
 

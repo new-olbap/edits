@@ -37,7 +37,9 @@ COUPES_1 = [(0, 0), (.2, .23), (.5, .1), (.67, .26), (1.0, .1), (1.2, .1), (1.4,
 # 2e partie, après le drop : une coupe par battement (1/3 s) ; chaque image fait 2 temps, plan large puis gros plan
 TEMPS, DROP = 1 / 3, 10.36
 COUPES_2 = [(round(DROP + k * TEMPS, 2), .25 if k == 0 else .1) for k in range(31)]
-ENCARTS = [(15.52, .17), (18.19, .17)]  # l'image suivante apparaît d'abord dans un rectangle au centre
+# Carré : la tête de l'image suivante apparaît en petit au centre, puis on coupe sur cette tête en plein écran.
+AVEC_CARRE = (2, 4, 7, 10, 13)  # numéros des images après le drop (une image = 2 temps)
+ENCARTS = [(round(DROP + 2 * j * TEMPS - .17, 2), .17) for j in AVEC_CARRE]
 
 # Images : la 1re partie tourne sur edit1 … edit24, les dernières reprennent celles du début (comme l'original).
 _cache, S = {}, 1600  # sources gardées en 1600 px pour les gros plans
@@ -111,7 +113,8 @@ def plan(k, t):
     carre, u, v = source(i)
     zoom, d = 1, max(0, t - debut)
     if style == '2':  # 1er temps plan large, 2e temps gros plan sur la tête ; coup de zoom sur chaque battement
-        gros = (k - len(COUPES_1)) % 2
+        q = k - len(COUPES_1)
+        gros = q % 2 != (q // 2 in AVEC_CARRE)  # après un carré, la tête d'abord, le plan large ensuite
         zoom = (1.8 if gros else 1) + .12 * d + .07 * math.exp(-d / .08)
     c = S / zoom  # le cadre vise toujours le visage
     x0, y0 = min(max(u * S - c / 2, 0), S - c), min(max(v * S - c / 2, 0), S - c)
@@ -140,7 +143,11 @@ def rendu(n):
     if t >= NOIR: return bytes(T * T * 3)
     k = bisect.bisect_right(DEBUTS, t) - 1
     debut, duree = PLANS[k][:2]
-    if k and t < debut + duree:
+    if k and t < debut + duree and any(abs(d + l - debut) < .02 for d, l in ENCARTS):  # le carré grandit jusqu'au plein écran
+        img = plan(k - 1, debut)
+        c = int(480 + (T - 480) * lisse((t - debut) / duree)) // 2 * 2
+        img[(T - c) // 2:(T + c) // 2, (T - c) // 2:(T + c) // 2] = np.asarray(Image.fromarray(np.clip(plan(k, t), 0, 255).astype(np.uint8)).resize((c, c), Image.BILINEAR), np.float32)
+    elif k and t < debut + duree:
         p = (t - debut) / duree
         e = lisse(p)
         angle = np.random.default_rng(k).choice([0, .5, 2.6, math.pi / 2, 2.2, -.4])
@@ -152,8 +159,8 @@ def rendu(n):
         img = plan(k, t)
     for d, l in ENCARTS:
         if d <= t < d + l:
-            suivant = plan(k + 1, t)
-            img[300:780, 260:820] = suivant[300:780, 260:820]
+            tete = Image.fromarray(np.clip(plan(k + 1, d + l), 0, 255).astype(np.uint8)).resize((480, 480), Image.BILINEAR)
+            img[300:780, 300:780] = np.asarray(tete, np.float32)
     img = poser(img, WATERMARK, T - WATERMARK.shape[1] - 24, 24)
     return np.clip(img, 0, 255).astype(np.uint8).tobytes()
 
