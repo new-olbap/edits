@@ -5,7 +5,7 @@ puis au noir. Instants mesurés image par image sur l'original.
 
     python3 monter_ironie.py sortie.mp4
 
-Médias dans medias/ (non versionné) : edit1.jpg … edit24.jpg et ironie.mp3, le son de la réf. 9 :
+Médias dans medias/ (non versionné) : edit1.jpg, edit2.jpg… (autant qu'on veut) et ironie.mp3, le son de la réf. 9 :
     ffmpeg -i export.mov -vn -t 21.6 medias/ironie.mp3
 """
 import bisect, math, subprocess, sys
@@ -40,7 +40,7 @@ COUPES_2 = [(10.4, .25, ''), (10.7, .13, ''), (11.1, .1, ''), (11.5, .2, 'jaune'
 ENCARTS = [(14.65, .2), (18.45, .25)]  # l'image suivante apparaît d'abord dans un rectangle au centre
 
 # Images : la 1re partie tourne sur edit1 … edit24, les dernières reprennent celles du début (comme l'original).
-ORDRE = list(range(1, 25))
+ORDRE = sorted(int(p.stem[4:]) for p in MEDIAS.glob('edit*.jpg'))  # toutes les images edit*.jpg présentes
 IMAGES_1 = [ORDRE[k % len(ORDRE)] for k in range(len(COUPES_1) - 3)]
 IMAGES_1[41] = IMAGES_1[0]  # à 8,2 s, l'image d'ouverture revient
 IMAGES_1 += [IMAGES_1[0], IMAGES_1[19], IMAGES_1[1]]
