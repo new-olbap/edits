@@ -1,7 +1,8 @@
 """Edit « ironie » : copie de la réf. 9 (« WORST WIFE » / « SHE IS THE BEST »). Illustrations délavées qui se coupent
-par traînées de flou, petite légende dans une boîte noire : la critique en blanc, la vérité en rouge, puis rafale,
-« JUST UNDERSTANDS ERIS » qui grandit en 3D. Après le drop (10,36 s) : couleurs vives, une image tous les 2 temps,
-plan large puis gros plan, coup de zoom sur chaque battement, fin au blanc puis au noir.
+par traînées de flou, petite légende dans une boîte noire : la critique en blanc, la vérité en rouge, puis rafale et
+« JUST UNDERSTANDS ERIS » mot par mot en rouge. Après le drop (10,36 s) : couleurs vives, une coupe par battement
+(plan large puis gros plan de la même image), coup de zoom sur chaque battement, fin au noir.
+Les images à fond blanc sont écartées (elles faisaient des « bouts blancs »).
 
     python3 monter_ironie.py sortie.mp4
 
@@ -18,7 +19,8 @@ MEDIAS = Path(__file__).parent / 'medias'
 SON = MEDIAS / 'ironie.mp3'
 SORTIE = sys.argv[1] if len(sys.argv) > 1 else 'ironie.mp4'
 T, FPS = 1080, 30
-BLANC, NOIR, FIN_MUSIQUE, FIN = 20.8, 20.9, 21.2, 21.6
+NOIR, FIN_MUSIQUE, FIN = 20.8, 21.2, 21.6
+BLANC_MAX = .3  # images écartées au-delà de 30 % de pixels presque blancs
 POLICE = '/usr/share/fonts/opentype/inter/Inter-BlackItalic.otf'
 POLICE_WM = '/usr/share/fonts/opentype/inter/InterDisplay-ExtraBold.otf'
 BLANC_TXT, ROUGE_TXT = (255, 255, 255), (225, 18, 24)
@@ -32,31 +34,12 @@ COUPES_1 = [(0, 0), (.2, .23), (.5, .1), (.67, .26), (1.0, .1), (1.2, .1), (1.4,
             (7.3, .1), (7.4, .1), (7.5, .1), (7.6, .1), (7.9, .1), (8.0, .1), (8.1, .1), (8.2, .1), (8.3, .13), (8.5, .1),
             (8.6, .1), (8.7, .1), (8.8, .1), (8.9, .1), (9.0, .1), (9.1, .1), (9.2, .1),
             (9.3, .07), (9.5, .13), (9.8, .13)]  # fin : reprises des images du début, « JUST UNDERSTANDS ERIS »
-# 2e partie, après le drop : battements tous les 1/3 s, une image tous les 2 temps (plan large, puis gros plan)
+# 2e partie, après le drop : une coupe par battement (1/3 s) ; chaque image fait 2 temps, plan large puis gros plan
 TEMPS, DROP = 1 / 3, 10.36
-COUPES_2 = [(round(DROP + 2 * k * TEMPS, 2), .25 if k == 0 else .1) for k in range(16)]
+COUPES_2 = [(round(DROP + k * TEMPS, 2), .25 if k == 0 else .1) for k in range(31)]
 ENCARTS = [(15.52, .17), (18.19, .17)]  # l'image suivante apparaît d'abord dans un rectangle au centre
 
 # Images : la 1re partie tourne sur edit1 … edit24, les dernières reprennent celles du début (comme l'original).
-ORDRE = sorted(int(p.stem[4:]) for p in MEDIAS.glob('edit*.jpg'))  # toutes les images edit*.jpg présentes
-IMAGES_1 = [ORDRE[k % len(ORDRE)] for k in range(len(COUPES_1) - 3)]
-IMAGES_1[41] = IMAGES_1[0]  # à 8,2 s, l'image d'ouverture revient
-IMAGES_1 += [IMAGES_1[0], IMAGES_1[19], IMAGES_1[1]]
-IMAGES_2 = [ORDRE[-1 - k % len(ORDRE)] for k in range(len(COUPES_2))]
-
-LEGENDES = [(0, 'WORST WIFE', BLANC_TXT), (2.0, 'SHE IS THE BEST', ROUGE_TXT), (2.7, 'SHE ABANDONED RUDEUS', BLANC_TXT),
-            (4.6, 'JUST READ THE NOVEL', ROUGE_TXT), (5.27, "RUDEUS DIDN'T DESERVE IT", BLANC_TXT), (9.3, None, None)]
-GEANT = (9.3, 10.4)  # « JUST UNDERSTANDS ERIS » : petit, puis grandit en 3D à partir de 9,85 s
-
-PLANS = [(d, l, IMAGES_1[k], '1') for k, (d, l) in enumerate(COUPES_1)] + [(d, l, IMAGES_2[k], '2') for k, (d, l) in enumerate(COUPES_2)]
-DEBUTS = [p[0] for p in PLANS]
-
-
-def lisse(x):
-    x = min(1, max(0, x))
-    return x * x * (3 - 2 * x)
-
-
 _cache, S = {}, 1600  # sources gardées en 1600 px pour les gros plans
 
 
@@ -68,6 +51,29 @@ def source(i):
         x0, y0 = (w - c) / 2, min(max(.4 * h - c / 2, 0), h - c)  # carré, un peu vers le haut (visages)
         _cache[i] = im.crop((round(x0), round(y0), round(x0 + c), round(y0 + c))).resize((S, S), Image.LANCZOS)
     return _cache[i]
+
+
+def blancheur(i):
+    return float((np.asarray(source(i).resize((200, 200)), np.float32).min(2) > 215).mean())
+
+
+ORDRE = [i for i in sorted(int(p.stem[4:]) for p in MEDIAS.glob('edit*.jpg')) if blancheur(i) <= BLANC_MAX]
+IMAGES_1 = [ORDRE[k % len(ORDRE)] for k in range(len(COUPES_1) - 3)]
+IMAGES_1[41] = IMAGES_1[0]  # à 8,2 s, l'image d'ouverture revient
+IMAGES_1 += [IMAGES_1[0], IMAGES_1[19], IMAGES_1[1]]
+IMAGES_2 = [ORDRE[-1 - (k // 2) % len(ORDRE)] for k in range(len(COUPES_2))]
+
+LEGENDES = [(0, 'WORST WIFE', BLANC_TXT), (2.0, 'SHE IS THE BEST', ROUGE_TXT), (2.7, 'SHE ABANDONED RUDEUS', BLANC_TXT),
+            (4.6, 'JUST READ THE NOVEL', ROUGE_TXT), (5.27, "RUDEUS DIDN'T DESERVE IT", BLANC_TXT),
+            (9.3, 'JUST', ROUGE_TXT), (9.5, 'JUST UNDERSTANDS', ROUGE_TXT), (9.8, 'JUST UNDERSTANDS ERIS', ROUGE_TXT), (DROP, None, None)]
+
+PLANS = [(d, l, IMAGES_1[k], '1') for k, (d, l) in enumerate(COUPES_1)] + [(d, l, IMAGES_2[k], '2') for k, (d, l) in enumerate(COUPES_2)]
+DEBUTS = [p[0] for p in PLANS]
+
+
+def lisse(x):
+    x = min(1, max(0, x))
+    return x * x * (3 - 2 * x)
 
 
 def couleur(a, style):
@@ -90,55 +96,19 @@ def boite(img, texte, coul):
     return np.asarray(pil, np.float32)
 
 
-def _geant():
-    f = ImageFont.truetype(POLICE, 120)
-    w = int(f.getlength('JUST UNDERSTANDS ERIS')) + 60
-    m = Image.new('L', (w, 170), 0)
-    ImageDraw.Draw(m).text((30, 85), 'JUST UNDERSTANDS ERIS', font=f, fill=255, anchor='lm')
-    return m
-
-
-GEANT_MASQUE = _geant()
-
-
-def texte_geant(img, t):
-    """Gris clair cerné de bleu nuit ; à partir de 9,85 s il s'étire en hauteur, penche et prend de l'épaisseur."""
-    p = lisse((t - 9.85) / .45)
-    larg, haut = int(560 + 60 * p), int(32 + 90 * p)
-    m = GEANT_MASQUE.resize((larg, haut), Image.BICUBIC).rotate(-1 + 9 * p, Image.BICUBIC, expand=True)
-    a = np.asarray(m, np.float32) / 255
-    contour = np.asarray(m.filter(ImageFilter.MaxFilter(3)), np.float32) / 255
-    h, w = a.shape
-    x0, y0 = (T - w) // 2, int(T * .515 - h / 2 + 30 * p)
-    zone = img[y0:y0 + h + 12, x0:x0 + w + 6]
-    ep = int(2 + 9 * p)  # profondeur 3D : copies décalées vers le bas, sombres
-    for k in range(ep, 0, -1):
-        c = contour[..., None]
-        zone[k:k + h, k // 2:k // 2 + w] = zone[k:k + h, k // 2:k // 2 + w] * (1 - c) + np.array([28, 36, 52], np.float32) * c
-    c, a = contour[..., None], a[..., None]
-    zone[:h, :w] = zone[:h, :w] * (1 - c) + np.array([28, 36, 52], np.float32) * c
-    zone[:h, :w] = zone[:h, :w] * (1 - a) + np.array([196, 202, 210], np.float32) * a
-    return img
-
-
 def plan(k, t):
     debut, _, i, style = PLANS[k]
     zoom, fy, d = 1, .5, max(0, t - debut)
-    if style == '2':  # plan large qui avance, puis gros plan sur le temps suivant ; coup de zoom sur chaque battement
-        gros = d >= TEMPS
-        battu = TEMPS if gros else 0
-        zoom = (1.45 + .1 * (d - TEMPS) if gros else 1 + .1 * d) + .07 * math.exp(-(d - battu) / .08)
+    if style == '2':  # 1er temps plan large, 2e temps gros plan ; coup de zoom sur chaque battement
+        gros = (k - len(COUPES_1)) % 2
+        zoom = (1.45 if gros else 1) + .1 * d + .07 * math.exp(-d / .08)
         fy = .36 if gros else .45
     c = S / zoom
     y0 = min(max(fy * S - c / 2, 0), S - c)
     im = source(i).resize((T, T), Image.BILINEAR, box=((S - c) / 2, y0, (S + c) / 2, y0 + c))
     img = couleur(np.asarray(im, np.float32), style)
-    if t < GEANT[0]:
-        _, texte, coul = LEGENDES[bisect.bisect_right([l[0] for l in LEGENDES], t) - 1]
-        img = boite(img, texte, coul)
-    elif t < GEANT[1]:
-        img = texte_geant(img, t)
-    return img
+    _, texte, coul = LEGENDES[bisect.bisect_right([l[0] for l in LEGENDES], t) - 1]
+    return boite(img, texte, coul) if texte else img
 
 
 def trainee(a, longueur, angle, decalage):
@@ -158,7 +128,6 @@ def trainee(a, longueur, angle, decalage):
 def rendu(n):
     t = n / FPS
     if t >= NOIR: return bytes(T * T * 3)
-    if t >= BLANC: return np.full((T, T, 3), 245, np.uint8).tobytes()
     k = bisect.bisect_right(DEBUTS, t) - 1
     debut, duree = PLANS[k][:2]
     if k and t < debut + duree:
@@ -196,7 +165,7 @@ def _watermark():
 
 
 WATERMARK = _watermark()
-assert DEBUTS == sorted(DEBUTS) and len(IMAGES_1) == len(COUPES_1)
+assert DEBUTS == sorted(DEBUTS) and len(IMAGES_1) == len(COUPES_1) and ORDRE, 'aucune image edit*.jpg sans fond blanc'
 
 if __name__ == '__main__':
     ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{T}x{T}', '-r', str(FPS), '-i', '-',
