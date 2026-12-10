@@ -1,7 +1,7 @@
 """Edit « ironie » : copie de la réf. 9 (« WORST WIFE » / « SHE IS THE BEST »). Illustrations délavées qui se coupent
 par traînées de flou, petite légende dans une boîte noire : la critique en blanc, la vérité en rouge, puis rafale,
-« JUST UNDERSTANDS ERIS » qui grandit en 3D, et une 2e partie plus colorée (jaune, rose, bleu nuit) qui finit au blanc
-puis au noir. Instants mesurés image par image sur l'original.
+« JUST UNDERSTANDS ERIS » qui grandit en 3D. Après le drop (10,36 s) : couleurs vives, une image tous les 2 temps,
+plan large puis gros plan, coup de zoom sur chaque battement, fin au blanc puis au noir.
 
     python3 monter_ironie.py sortie.mp4
 
@@ -32,12 +32,10 @@ COUPES_1 = [(0, 0), (.2, .23), (.5, .1), (.67, .26), (1.0, .1), (1.2, .1), (1.4,
             (7.3, .1), (7.4, .1), (7.5, .1), (7.6, .1), (7.9, .1), (8.0, .1), (8.1, .1), (8.2, .1), (8.3, .13), (8.5, .1),
             (8.6, .1), (8.7, .1), (8.8, .1), (8.9, .1), (9.0, .1), (9.1, .1), (9.2, .1),
             (9.3, .07), (9.5, .13), (9.8, .13)]  # fin : reprises des images du début, « JUST UNDERSTANDS ERIS »
-# 2e partie (les extraits animés de l'original) : (début, durée de la traînée, couleur)
-COUPES_2 = [(10.4, .25, ''), (10.7, .13, ''), (11.1, .1, ''), (11.5, .2, 'jaune'), (12.2, .13, ''), (12.6, .2, ''),
-            (12.9, .2, ''), (13.4, .16, ''), (13.8, .23, ''), (14.2, .26, ''), (15.2, .2, ''), (15.4, .13, ''),
-            (15.9, .16, 'jaune'), (16.5, .33, ''), (16.7, .13, ''), (17.0, .2, 'nuit'), (17.6, .2, 'rose'), (18.1, .16, 'rose'),
-            (18.7, .16, 'nuit'), (19.1, .13, 'nuit'), (19.6, .2, ''), (20.27, .16, '')]
-ENCARTS = [(14.65, .2), (18.45, .25)]  # l'image suivante apparaît d'abord dans un rectangle au centre
+# 2e partie, après le drop : battements tous les 1/3 s, une image tous les 2 temps (plan large, puis gros plan)
+TEMPS, DROP = 1 / 3, 10.36
+COUPES_2 = [(round(DROP + 2 * k * TEMPS, 2), .25 if k == 0 else .1) for k in range(16)]
+ENCARTS = [(15.52, .17), (18.19, .17)]  # l'image suivante apparaît d'abord dans un rectangle au centre
 
 # Images : la 1re partie tourne sur edit1 … edit24, les dernières reprennent celles du début (comme l'original).
 ORDRE = sorted(int(p.stem[4:]) for p in MEDIAS.glob('edit*.jpg'))  # toutes les images edit*.jpg présentes
@@ -50,7 +48,7 @@ LEGENDES = [(0, 'WORST WIFE', BLANC_TXT), (2.0, 'SHE IS THE BEST', ROUGE_TXT), (
             (4.6, 'JUST READ THE NOVEL', ROUGE_TXT), (5.27, "RUDEUS DIDN'T DESERVE IT", BLANC_TXT), (9.3, None, None)]
 GEANT = (9.3, 10.4)  # « JUST UNDERSTANDS ERIS » : petit, puis grandit en 3D à partir de 9,85 s
 
-PLANS = [(d, l, IMAGES_1[k], '1') for k, (d, l) in enumerate(COUPES_1)] + [(d, l, IMAGES_2[k], c) for k, (d, l, c) in enumerate(COUPES_2)]
+PLANS = [(d, l, IMAGES_1[k], '1') for k, (d, l) in enumerate(COUPES_1)] + [(d, l, IMAGES_2[k], '2') for k, (d, l) in enumerate(COUPES_2)]
 DEBUTS = [p[0] for p in PLANS]
 
 
@@ -59,7 +57,7 @@ def lisse(x):
     return x * x * (3 - 2 * x)
 
 
-_cache = {}
+_cache, S = {}, 1600  # sources gardées en 1600 px pour les gros plans
 
 
 def source(i):
@@ -68,24 +66,18 @@ def source(i):
         w, h = im.size
         c = min(w, h)
         x0, y0 = (w - c) / 2, min(max(.4 * h - c / 2, 0), h - c)  # carré, un peu vers le haut (visages)
-        _cache[i] = im.crop((round(x0), round(y0), round(x0 + c), round(y0 + c))).resize((T, T), Image.LANCZOS)
+        _cache[i] = im.crop((round(x0), round(y0), round(x0 + c), round(y0 + c))).resize((S, S), Image.LANCZOS)
     return _cache[i]
 
 
 def couleur(a, style):
-    if style == '1':  # délavé et lumineux : blancs qui bavent
-        a = a * .86 + 30
-        petit = np.clip((a[::4, ::4] - 175) / 80, 0, 1) * 255
+    if style == '1':  # un peu délavé, les blancs bavent légèrement
+        a = a * .93 + 12
+        petit = np.clip((a[::4, ::4] - 190) / 65, 0, 1) * 255
         b = Image.fromarray(petit.astype(np.uint8)).filter(ImageFilter.GaussianBlur(10)).resize((T, T), Image.BILINEAR)
-        return a + np.asarray(b, np.float32) * .4
-    l = (a.mean(2, keepdims=True) / 255) ** .8
-    if style == 'jaune':  # silhouettes sombres sur fond jaune feu
-        return np.array([45, 15, 0], np.float32) + l * np.array([215, 200, 25], np.float32)
-    if style == 'rose':
-        return np.clip(a * .45 + l * np.array([255, 40, 190], np.float32) * .75, 0, 255)
-    if style == 'nuit':
-        return a * .25 + (np.array([8, 14, 38], np.float32) + l * np.array([110, 150, 215], np.float32)) * .75
-    return a
+        return a + np.asarray(b, np.float32) * .2
+    lum = a.mean(2, keepdims=True)  # après le drop : couleurs vives et contrastées
+    return (lum + (a - lum) * 1.25 - 128) * 1.08 + 128
 
 
 def boite(img, texte, coul):
@@ -131,11 +123,15 @@ def texte_geant(img, t):
 
 def plan(k, t):
     debut, _, i, style = PLANS[k]
-    im = source(i)
-    if style != '1':  # 2e partie : la caméra avance doucement (l'original y a des extraits animés)
-        c = T / (1 + .05 * max(0, t - debut))
-        o = (T - c) / 2
-        im = im.resize((T, T), Image.BILINEAR, box=(o, o * .8, o + c, o * .8 + c))
+    zoom, fy, d = 1, .5, max(0, t - debut)
+    if style == '2':  # plan large qui avance, puis gros plan sur le temps suivant ; coup de zoom sur chaque battement
+        gros = d >= TEMPS
+        battu = TEMPS if gros else 0
+        zoom = (1.45 + .1 * (d - TEMPS) if gros else 1 + .1 * d) + .07 * math.exp(-(d - battu) / .08)
+        fy = .36 if gros else .45
+    c = S / zoom
+    y0 = min(max(fy * S - c / 2, 0), S - c)
+    im = source(i).resize((T, T), Image.BILINEAR, box=((S - c) / 2, y0, (S + c) / 2, y0 + c))
     img = couleur(np.asarray(im, np.float32), style)
     if t < GEANT[0]:
         _, texte, coul = LEGENDES[bisect.bisect_right([l[0] for l in LEGENDES], t) - 1]
@@ -172,7 +168,7 @@ def rendu(n):
         img = (1 - e) * trainee(plan(k - 1, debut), 260 * p, angle, 140 * e) + e * trainee(plan(k, t), 260 * (1 - p), angle, -140 * (1 - e))
         v = math.sin(math.pi * p)
         lum = img.mean(2, keepdims=True)
-        img = lum + (img - lum) * (1 - .45 * v) + 60 * v  # passage délavé, presque blanc
+        img = lum + (img - lum) * (1 - .2 * v) + 18 * v  # passage un peu délavé
     else:
         img = plan(k, t)
     for d, l in ENCARTS:

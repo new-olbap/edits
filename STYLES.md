@@ -185,10 +185,13 @@ Son de la réf. 9 dans `medias/ironie.mp3`, format carré, 21,6 s. Mêmes instan
 | 0 → 7,3 s | 34 images délavées, traînées de flou ; « WORST WIFE », « SHE IS THE BEST » rouge (2,0 s), « SHE ABANDONED RUDEUS » (2,7 s), « JUST READ THE NOVEL » rouge (4,6 s), « RUDEUS DIDN'T DESERVE IT » (5,27 s) |
 | 7,3 → 9,3 s | rafale, une image tous les 0,1 s |
 | 9,3 → 10,4 s | images du début, « JUST UNDERSTANDS ERIS » qui grandit en 3D à 9,85 s |
-| 10,4 → 20,8 s | 22 plans qui avancent doucement, jaune (11,5 / 15,9 s), bleu nuit (17,0 / 18,7 s), rose (17,6 s), encarts (14,65 / 18,45 s) |
+| 10,36 → 20,8 s drop | une image tous les 2 temps (1/3 s) : plan large puis gros plan, coup de zoom sur chaque battement, couleurs vives, 2 encarts |
 | 20,8 s → fin | blanc, puis noir |
 
 L'original a de vrais extraits animés dans la 2e partie : on peut les remplacer par des clips si on en a.
+v1 : ❌ « des grands passages où il y a du blanc, ça rend mal » (trop délavé + traînées blanches) et ❌ après le drop,
+images fixes qui avancent doucement avec filtres jaune / rose / bleu nuit : « ça devient pas trop bien ».
+v2 : moins délavé, traînées presque sans blanc, après-drop sur le rythme (large → gros plan, zoom sur les battements).
 
 ## Edit « biographie » (copie de la réf. 3) — `monter_biographie.py`
 
