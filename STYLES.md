@@ -176,7 +176,7 @@ phrase alignée à gauche (10,7 s → fin, tenue 1,5 s après la musique). Water
 **Leçon : copier fidèlement un edit de référence (structure + instants mesurés) marche bien mieux qu'inventer.**
 ❌ Animer une image fixe (cheveux dans le vent par déformation) : abandonné, « rien ne bouge, que le visage ».
 
-## Edit « ironie » (copie de la réf. 9) — `monter_ironie.py`
+## Edit « ironie » (copie de la réf. 9) — `monter_ironie.py` — ✅ validé (« très bien », v5)
 
 Son de la réf. 9 dans `medias/ironie.mp3`, format carré, 21,6 s. Mêmes instants de coupe que l'original :
 
