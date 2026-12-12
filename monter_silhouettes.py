@@ -22,7 +22,8 @@ SORTIE = sys.argv[1] if len(sys.argv) > 1 else 'silhouettes.mp4'
 W, H, FPS = 1920, 1080, 30
 BOUCLE, FIN_MUSIQUE, FIN = 8.03, 16.0, 16.6
 FIN_IMAGE = 2 * BOUCLE  # la 2e boucle finit au noir
-NOM, TITRE, KANA = 'ERIS GREYRAT', 'THE SWORD KING', 'エリス'
+# Texte de chaque passage (nom, titre, écriture verticale) : différent d'un passage à l'autre
+TEXTES_PASSAGES = [('ERIS GREYRAT', 'THE SWORD KING', 'エリス'), ('ERIS BOREAS', 'THE MAD DOG', '狂犬')]
 POLICE_NOM = '/usr/share/fonts/opentype/inter/Inter-Light.otf'
 POLICE_TITRE = '/usr/share/fonts/opentype/inter/Inter-SemiBold.otf'
 POLICE_KANA = '/usr/share/fonts/opentype/ipafont-gothic/ipag.ttf'
@@ -39,6 +40,20 @@ DX = 70  # décalage entre deux silhouettes
 def lisse(x):
     x = min(1, max(0, x))
     return x * x * (3 - 2 * x)
+
+
+def rebond(x):
+    """Arrivée rapide qui dépasse un peu sa place puis y revient (ease-out-back)."""
+    x = min(1, max(0, x)) - 1
+    return 1 + x * x * (2.7 * x + 1.7)
+
+
+def flou_h(img, r):
+    """Flou de mouvement horizontal (moyenne glissante sur 2r+1 pixels)."""
+    r = int(r)
+    if r < 1: return img
+    c = np.cumsum(np.pad(img, ((0, 0), (r + 1, r), (0, 0)), mode='edge'), 1, dtype=np.float32)
+    return (c[:, 2 * r + 1:] - c[:, :-2 * r - 1]) / (2 * r + 1)
 
 
 # ---------- Motifs japonais : vagues seigaiha (rangées d'écailles concentriques) ----------
@@ -192,7 +207,7 @@ def silhouettes(img, masque, ombre, t, en_plus):
     for k, a in enumerate(ARRIVEES):
         if t < a: break
         poussee = sum(lisse((t - b) / .25) for b in ARRIVEES[k + 1:] if t >= b) + en_plus
-        entree = 380 * (1 - lisse((t - a) / .25)) ** 2
+        entree = 420 * (1 - rebond((t - a) / .45))
         dx = -DX * poussee + entree + 24 * math.sin(2 * math.pi * t / 1.7 + 2.1 * k)
         dy = 14 * math.sin(2 * math.pi * t / 2.3 + 1.3 * k)
         m = decaler(masque, dx, dy)
@@ -200,7 +215,7 @@ def silhouettes(img, masque, ombre, t, en_plus):
     return img
 
 
-def _textes():
+def _textes(NOM, TITRE, KANA):
     f = ImageFont.truetype(POLICE_NOM, 64)
     nom = Image.new('L', (W, 140))
     d = ImageDraw.Draw(nom)
@@ -226,7 +241,7 @@ def _textes():
     return texte / 255, lueur / 255
 
 
-TEXTE, TEXTE_LUEUR = _textes()
+TEXTES = [_textes(*x) for x in TEXTES_PASSAGES]
 
 
 def _watermark():
@@ -252,7 +267,8 @@ def zoom(img, z):
 def scene(n_passage, t):
     eris, masque, ombre = PERSOS[n_passage]
     if t < REVELE:  # silhouettes sur fond brun et or
-        return zoom(silhouettes(FOND_OR.copy(), masque, ombre, t, 0), 1 + .015 * t)
+        img = zoom(silhouettes(FOND_OR.copy(), masque, ombre, t, 0), 1 + .015 * t)
+        return img * (.15 + .85 * lisse(t / .2)) if n_passage else img  # 2e passage : sort du noir
     if t < PLAN_2:  # Eris devant ses trois silhouettes, nuit bleue et pétales
         d = t - REVELE
         img = poser(FOND_NUIT.copy(), BRANCHES)
@@ -263,20 +279,22 @@ def scene(n_passage, t):
         img = img * (1 - masque) + froid * masque
         img = poser(img, petales(t))
         p = lisse((t - TITRE_T) / .35)
-        img = img + (TEXTE_LUEUR[..., None] * 120 + TEXTE[..., None] * 255 - img * TEXTE[..., None]) * p
+        texte, lueur = TEXTES[n_passage]
+        img = img + (lueur[..., None] * 120 + texte[..., None] * 255 - img * texte[..., None]) * p
         img = zoom(img, 1 + .02 * d)
         return img + 255 * max(0, 1 - d / .12) * .5  # éclair, doux (le blanc plein ne plaît pas)
-    d = t - PLAN_2  # 2e plan : glisse depuis la droite, éclair à 5,3 s, avancée lente
+    d = t - PLAN_2  # 2e plan : pousse le plan d'avant vers la gauche, éclair à 5,3 s, avancée lente
+    fin = lisse((t - (BOUCLE - .3)) / .3)  # fin de passage : poussée de caméra et fondu au noir
     img = poser(PLANS_2[n_passage].copy(), petales(t))
-    img = zoom(img, 1.04 + .03 * d)
-    if d < .2:  # l'image arrive par la droite, par-dessus le plan d'avant
-        x = int(W * (1 - lisse(d / .2)))
+    img = zoom(img, 1.04 + .03 * d + .12 * fin * fin)
+    if d < .3:  # les deux plans glissent ensemble, avec un flou de mouvement au milieu
+        x = round(W * lisse(d / .3))
         avant = scene(n_passage, PLAN_2 - .01)
-        avant[:, x:] = img[:, :W - x]
-        img = avant
+        img = np.concatenate([avant[:, x:], img[:, :x]], 1)
+        img = flou_h(img, 70 * math.sin(math.pi * d / .3))
     e = t - ECLAIR_2
     if 0 <= e < .12: img = img + 255 * (1 - e / .12) * .4
-    return img
+    return img * (1 - .85 * fin)
 
 
 def rendu(n):

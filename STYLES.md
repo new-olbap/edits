@@ -221,6 +221,11 @@ Retours :
 - v1 : la 2e photo (Eris le bras levé, yeux fermés) ne plaît pas, et les silhouettes de couleur restent figées.
 - v2 : 2e photo remplacée par Eris à l'épée (edit23). Chaque silhouette entre en glissant depuis la droite, pousse les
   précédentes vers la gauche, puis ondule (gauche-droite et haut-bas) sans arrêt, même derrière Eris.
+- v2 : « c'est vraiment très bien », mais le passage aux autres images fait bizarre (coupes sèches), l'animation peut
+  être meilleure, et il ne faut pas le même texte aux deux passages.
+- v3 : la 2e photo pousse le plan d'avant vers la gauche avec un flou de mouvement ; fin du 1er passage en avancée de
+  caméra et fondu au noir, le 2e passage sort du noir ; silhouettes qui arrivent plus lentement en dépassant un peu leur
+  place. Texte du 2e passage : « ERIS BOREAS / THE MAD DOG / 狂犬 ».
 
 ## Edit « biographie » (copie de la réf. 3) — `monter_biographie.py`
 
