@@ -250,6 +250,11 @@ s'efface au bord de l'image, pour éviter les bords droits). Mêmes instants que
 Le ballon de l'original devient une **lame d'énergie en croissant** qui tourne puis fonce sur la caméra. Textes
 différents à chaque passage, éclairs adoucis (pas de blanc plein).
 
+Retours :
+- v1 : ajouter de petites animations au début, par exemple de petits mouvements des silhouettes.
+- v2 : les silhouettes ondulent un peu (8 px de côté, 5 px vers le bas, chacune à son rythme) et leur motif défile
+  lentement, une couche sur deux dans l'autre sens ; elles s'immobilisent une fois Eris devant (leçon de « silhouettes »).
+
 ## Edit « biographie » (copie de la réf. 3) — `monter_biographie.py`
 
 L'utilisateur adore ce style : biographie, petits textes qui apparaissent, liste de points forts à gauche.

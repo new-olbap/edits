@@ -271,15 +271,18 @@ ARRIVEES = (0, COUCHE_2, COUCHE_3)
 
 def silhouettes(img, n_passage, t, en_plus):
     """Silhouettes arrivées à l'instant t : chacune entre en fondu en glissant un peu, et pousse les précédentes
-    vers la gauche ; le motif suit la silhouette. Chaque silhouette jette une ombre sur celle de derrière."""
+    vers la gauche ; elles ondulent un peu et leur motif défile, puis s'immobilisent derrière Eris. Chaque silhouette jette une ombre sur celle de derrière."""
     _, masque, ombre, _ = PERSOS[n_passage]
     for k, a in enumerate(ARRIVEES):
         if t < a: break
         poussee = sum(lisse((t - b) / .2) for b in ARRIVEES[k + 1:] if t >= b) + en_plus
         p = 1 if en_plus else lisse((t - a) / .12)
-        dx = -DX * poussee + 40 * (1 - p)
-        m = decaler(masque, dx) * p
-        img = img * (1 - .6 * decaler(ombre, dx - 12) * p) * (1 - m) + decaler(MOTIFS[n_passage][k], dx) * m
+        onde = 0 if en_plus else 1  # petits mouvements seulement tant qu'Eris n'est pas devant
+        dx = -DX * poussee + 40 * (1 - p) + 8 * onde * math.sin(2 * math.pi * t / 1.7 + 2.1 * k)
+        dy = 5 * onde * (1 + math.sin(2 * math.pi * t / 2.3 + 1.3 * k)) / 2  # vers le bas seulement : pas de trou en bas
+        defile = onde * 25 * t * (-1) ** k  # le motif glisse lentement dans la silhouette
+        m = decaler(masque, dx, dy) * p
+        img = img * (1 - .6 * decaler(ombre, dx - 12, dy) * p) * (1 - m) + decaler(MOTIFS[n_passage][k], dx + defile, dy) * m
     return img
 
 
