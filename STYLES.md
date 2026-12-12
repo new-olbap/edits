@@ -89,6 +89,14 @@ Chiffres mesurés : coupes détectées automatiquement (changement de plan), ima
 - 2e partie : extraits animés, passages **jaune feu**, **rose**, **bleu nuit**, image suivante en **encart** au centre,
   fin au blanc puis au noir.
 
+### Réf. 10 — Isagi « THE DEMON KING » (16 s en 16:9 : la même boucle de 8 s jouée deux fois)
+- Fond brun presque noir, lumière dorée en haut à gauche, fin cadre blanc arrondi.
+- La **silhouette** du perso remplie de **vagues japonaises** rouges (0 s), puis argent (0,6 s), puis or (1,1 s) :
+  chaque nouvelle silhouette se pose devant, les anciennes glissent à gauche (comme des calques décalés).
+- Éclair blanc (1,67 s) : le **vrai perso** devant ses silhouettes, nuit bleue, **branches de cerisier** bleu lavande,
+  pétales qui tombent, **nom en lettres fines espacées** + sous-titre (2,45 s), nom en kanji vertical à droite.
+- 2e plan (4,8 s) : de dos, bras levé, tout en bleu nuit, arrive par la droite, petit éclair à 5,3 s.
+
 ### Vidéo de départ (15 s)
 - Mème « LARP » : une image par battement (~0,32 s), montée de 1,4 s puis passage intense.
 
@@ -200,6 +208,14 @@ v3 : « pas mal ». ❌ les zooms visaient le décor : v4 cadre et zoome sur la 
 Retirées aussi : l'image au mur de briques à points blancs et celle avec un cadre blanc (« gros carrés blancs »).
 ✅ Aimé : le **carré** au centre avec la tête de l'image suivante, puis la tête qui grandit (« ça met plus de diversité »).
 v5 : 5 carrés après le drop (`AVEC_CARRE`), le carré grandit jusqu'au plein écran sur le gros plan de la tête.
+
+## Edit « silhouettes » (copie de la réf. 10) — `monter_silhouettes.py`
+
+Son de la réf. 10 dans `medias/silhouettes.mp3`, 16:9 (1920×1080), 16,6 s. Eris est **détourée automatiquement** par
+le modèle anime `isnet-anime.onnx` (dans `medias/`, module `onnxruntime`). Mêmes instants que l'original, deux passages :
+1. silhouettes d'Eris debout (main sur la hanche) → Eris devant, « ERIS GREYRAT / THE SWORD KING », « エリス » → Eris le bras levé ;
+2. silhouettes d'Eris bouche ouverte (col en fourrure) → même révélation → coucher de soleil passé en bleu nuit.
+Éclairs blancs adoucis (le blanc plein ne plaît pas). Vagues seigaiha dessinées par le script.
 
 ## Edit « biographie » (copie de la réf. 3) — `monter_biographie.py`
 
