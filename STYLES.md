@@ -97,6 +97,16 @@ Chiffres mesurés : coupes détectées automatiquement (changement de plan), ima
   pétales qui tombent, **nom en lettres fines espacées** + sous-titre (2,45 s), nom en kanji vertical à droite.
 - 2e plan (4,8 s) : de dos, bras levé, tout en bleu nuit, arrive par la droite, petit éclair à 5,3 s.
 
+### Réf. 11 — Bunny Iglesias (17 s en 16:9 : deux passages de 8 s, rouge-violet puis rouge-orangé)
+- Même famille que la réf. 10, sur une **nébuleuse** rouge avec de petits losanges.
+- Silhouette du perso à motifs : **croix** (ou **vagues** au 2e passage) à 0 s, **anneaux dorés** centrés sur la tête
+  (0,6 s), **pois** sur mauve (1,07 s), chacune en fondu devant la précédente, décalée.
+- Rayon de lumière en diagonale, éclair (1,67 s) : le perso devant ses silhouettes ; **prénom petit et espacé** au-dessus
+  du **nom en gros italique épais** à gauche (2,0 s), dégradé blanc vers rose (ou doré).
+- Rayon doré, éclair (5,0 s) : 2e plan, le perso en action détouré, la caméra recule ; « NO. 9 / BARCHA » en haut à
+  droite (5,33 s) ; gerbe d'étincelles à 6,43 s ; le **ballon** tourne puis fonce sur la caméra (7,7 s, 16,3 s au
+  2e passage). Fondu au noir vers 16,5 s.
+
 ### Vidéo de départ (15 s)
 - Mème « LARP » : une image par battement (~0,32 s), montée de 1,4 s puis passage intense.
 
@@ -228,6 +238,17 @@ Retours :
   place. Texte du 2e passage : « ERIS BOREAS / THE MAD DOG / 狂犬 ».
 - v3 : 3 traits bizarres au début (les traits bleus du fond brun), silhouettes qui bougent trop, surtout quand Eris arrive.
 - v4 : traits bleus retirés ; ondulation 3 fois plus petite, et silhouettes immobiles une fois Eris devant elles.
+
+## Edit « nébuleuse » (copie de la réf. 11) — `monter_nebuleuse.py`
+
+Son de la réf. 11 dans `medias/nebuleuse.mp3`, 16:9, 17 s. Eris détourée comme pour « silhouettes » (le masque
+s'efface au bord de l'image, pour éviter les bords droits). Mêmes instants que l'original, deux passages :
+1. rouge-violet : silhouettes d'Eris au col en fourrure (edit13) → « ERIS / GREYRAT » → Eris qui court l'épée à la
+   main (edit1), « SWORD GOD STYLE / SWORD KING » ;
+2. rouge-orangé : silhouettes d'Eris debout (edit3) → « ERIS / BOREAS » → Eris de dos dans les éclairs (edit2),
+   « DEAD END / MAD DOG ».
+Le ballon de l'original devient une **lame d'énergie en croissant** qui tourne puis fonce sur la caméra. Textes
+différents à chaque passage, éclairs adoucis (pas de blanc plein).
 
 ## Edit « biographie » (copie de la réf. 3) — `monter_biographie.py`
 

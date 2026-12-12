@@ -16,6 +16,7 @@ Montage automatique d'edits vidéo (1080×1080, 60 i/s) à partir d'images et d'
 | `monter_fiche.py` | Fiche de personnage façon jeu vidéo |
 | `monter_ironie.py` | Légendes « WORST WIFE » / vérité en rouge, coupes en traînées de flou |
 | `monter_silhouettes.py` | Silhouettes à motifs japonais qui s'empilent, puis Eris devant (16:9) |
+| `monter_nebuleuse.py` | Silhouettes à motifs sur une nébuleuse, Eris et son nom en gros, lame qui fonce sur la caméra (16:9) |
 | `monter_mix.py` | Enchaîne les passages des edits aimés |
 | `animer_image.py` | Anime une image fixe (cheveux dans le vent) |
 
@@ -29,7 +30,7 @@ Il faut Python 3, FFmpeg, et les modules `numpy` et `Pillow` :
 pip install numpy pillow
 ```
 
-`monter_silhouettes.py` demande en plus `pip install onnxruntime` et le modèle de détourage dans `medias/` (voir le haut du script).
+`monter_silhouettes.py` et `monter_nebuleuse.py` demandent en plus `pip install onnxruntime` et le modèle de détourage dans `medias/` (voir le haut du script).
 
 Les images et le son vont dans le dossier `medias/`, à côté des scripts. Ce dossier n'est jamais envoyé sur GitHub : les médias restent sur ton ordinateur.
 
