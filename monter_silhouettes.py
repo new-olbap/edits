@@ -32,7 +32,7 @@ POLICE_WM = '/usr/share/fonts/opentype/inter/InterDisplay-ExtraBold.otf'
 COUCHE_2, COUCHE_3, REVELE, TITRE_T, PLAN_2, ECLAIR_2 = .6, 1.1, 1.67, 2.45, 4.8, 5.3
 # Chaque passage : (image détourée pour les silhouettes, grossissement, image du 2e plan, centre vertical du 2e plan)
 # grossissement 1 = Eris en pied ; plus grand = plan à mi-corps (le haut de la tête à 18 % de l'écran)
-PASSAGES = [(3, 1.75, 11, .4), (13, 1.3, 6, .5)]
+PASSAGES = [(3, 1.75, 23, .4), (13, 1.3, 6, .5)]
 DX = 70  # décalage entre deux silhouettes
 
 
@@ -173,22 +173,30 @@ def poser(img, rgba):
     return img * (1 - a) + rgba[..., :3] * a
 
 
-def decaler(a, dx):
-    """Décale vers la droite (dx > 0) ou la gauche (dx < 0), en remplissant de zéros."""
-    if dx == 0: return a
+def decaler(a, dx, dy=0):
+    """Décale de dx vers la droite et dy vers le bas (négatif : gauche, haut), en remplissant de zéros."""
+    dx, dy = round(dx), round(dy)
+    if dx == dy == 0: return a
     b = np.zeros_like(a)
-    if dx < 0: b[:, :W + dx] = a[:, -dx:]
-    else: b[:, dx:] = a[:, :W - dx]
+    b[max(dy, 0):H + min(dy, 0), max(dx, 0):W + min(dx, 0)] = a[max(-dy, 0):H - max(dy, 0), max(-dx, 0):W - max(dx, 0)]
     return b
 
 
-def silhouettes(img, masque, ombre, n, en_plus):
-    """n silhouettes à motifs, la dernière à sa place, les autres décalées à gauche (en_plus : Eris devant elles).
+ARRIVEES = (0, COUCHE_2, COUCHE_3)
+
+
+def silhouettes(img, masque, ombre, t, en_plus):
+    """Les silhouettes à motifs arrivées à l'instant t. Chacune entre en glissant depuis la droite, pousse les
+    précédentes vers la gauche, puis ondule sans arrêt (en_plus : Eris devant elles, une place de plus).
     Chaque silhouette jette une ombre sur celle de derrière, ce qui dessine un liseré sombre."""
-    for k in range(n):
-        dx = -DX * (n - 1 - k + en_plus)
-        m = decaler(masque, dx)
-        img = img * (1 - .6 * decaler(ombre, dx - 14)) * (1 - m) + MOTIFS[k] * m
+    for k, a in enumerate(ARRIVEES):
+        if t < a: break
+        poussee = sum(lisse((t - b) / .25) for b in ARRIVEES[k + 1:] if t >= b) + en_plus
+        entree = 380 * (1 - lisse((t - a) / .25)) ** 2
+        dx = -DX * poussee + entree + 24 * math.sin(2 * math.pi * t / 1.7 + 2.1 * k)
+        dy = 14 * math.sin(2 * math.pi * t / 2.3 + 1.3 * k)
+        m = decaler(masque, dx, dy)
+        img = img * (1 - .6 * decaler(ombre, dx - 14, dy)) * (1 - m) + MOTIFS[k] * m
     return img
 
 
@@ -244,12 +252,11 @@ def zoom(img, z):
 def scene(n_passage, t):
     eris, masque, ombre = PERSOS[n_passage]
     if t < REVELE:  # silhouettes sur fond brun et or
-        n = 1 + (t >= COUCHE_2) + (t >= COUCHE_3)
-        return zoom(silhouettes(FOND_OR.copy(), masque, ombre, n, 0), 1 + .015 * t)
+        return zoom(silhouettes(FOND_OR.copy(), masque, ombre, t, 0), 1 + .015 * t)
     if t < PLAN_2:  # Eris devant ses trois silhouettes, nuit bleue et pétales
         d = t - REVELE
         img = poser(FOND_NUIT.copy(), BRANCHES)
-        img = silhouettes(img, masque, ombre, 3, 1)
+        img = silhouettes(img, masque, ombre, t, 1)
         img = img * (1 - .6 * decaler(ombre, -14))  # ombre d'Eris sur la silhouette dorée
         l = eris.mean(2, keepdims=True) / 255
         froid = eris * .65 + l * np.array([90, 120, 200], np.float32) * .45  # éclairage bleu de nuit

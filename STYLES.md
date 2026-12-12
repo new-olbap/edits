@@ -213,9 +213,14 @@ v5 : 5 carrés après le drop (`AVEC_CARRE`), le carré grandit jusqu'au plein �
 
 Son de la réf. 10 dans `medias/silhouettes.mp3`, 16:9 (1920×1080), 16,6 s. Eris est **détourée automatiquement** par
 le modèle anime `isnet-anime.onnx` (dans `medias/`, module `onnxruntime`). Mêmes instants que l'original, deux passages :
-1. silhouettes d'Eris debout (main sur la hanche) → Eris devant, « ERIS GREYRAT / THE SWORD KING », « エリス » → Eris le bras levé ;
+1. silhouettes d'Eris debout (main sur la hanche) → Eris devant, « ERIS GREYRAT / THE SWORD KING », « エリス » → Eris à l'épée (passée en bleu nuit) ;
 2. silhouettes d'Eris bouche ouverte (col en fourrure) → même révélation → coucher de soleil passé en bleu nuit.
 Éclairs blancs adoucis (le blanc plein ne plaît pas). Vagues seigaiha dessinées par le script.
+
+Retours :
+- v1 : la 2e photo (Eris le bras levé, yeux fermés) ne plaît pas, et les silhouettes de couleur restent figées.
+- v2 : 2e photo remplacée par Eris à l'épée (edit23). Chaque silhouette entre en glissant depuis la droite, pousse les
+  précédentes vers la gauche, puis ondule (gauche-droite et haut-bas) sans arrêt, même derrière Eris.
 
 ## Edit « biographie » (copie de la réf. 3) — `monter_biographie.py`
 
