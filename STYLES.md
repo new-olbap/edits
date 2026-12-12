@@ -226,6 +226,8 @@ Retours :
 - v3 : la 2e photo pousse le plan d'avant vers la gauche avec un flou de mouvement ; fin du 1er passage en avancée de
   caméra et fondu au noir, le 2e passage sort du noir ; silhouettes qui arrivent plus lentement en dépassant un peu leur
   place. Texte du 2e passage : « ERIS BOREAS / THE MAD DOG / 狂犬 ».
+- v3 : 3 traits bizarres au début (les traits bleus du fond brun), silhouettes qui bougent trop, surtout quand Eris arrive.
+- v4 : traits bleus retirés ; ondulation 3 fois plus petite, et silhouettes immobiles une fois Eris devant elles.
 
 ## Edit « biographie » (copie de la réf. 3) — `monter_biographie.py`
 

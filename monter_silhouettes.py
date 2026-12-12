@@ -118,12 +118,10 @@ _yy, _xx = np.mgrid[0:H, 0:W].astype(np.float32)
 
 
 def fond_or():
-    """Brun presque noir, lumière chaude en haut à gauche, rayon en diagonale, traits bleus, cadre arrondi."""
+    """Brun presque noir, lumière chaude en haut à gauche, rayon en diagonale, cadre arrondi."""
     lum = np.exp(-(((_xx - W * .1) / (W * .7)) ** 2 + ((_yy + H * .1) / (H * .9)) ** 2))
     rayon = np.exp(-(((_yy - H * .05) - (_xx - W * .05) * .45) / 60) ** 2) * np.exp(-_xx / (W * .5))
     a = np.array([14, 9, 5], np.float32) + lum[..., None] * [70, 44, 16] + rayon[..., None] * [60, 50, 40]
-    for y, x0, x1 in ((.05, .55, .7), (.42, .7, .9), (.86, .66, .95)):
-        a += np.exp(-((_yy - H * y) / 2.5) ** 2)[..., None] * ((_xx > W * x0) & (_xx < W * x1))[..., None] * [30, 60, 120]
     cadre = Image.new('L', (W, H))
     ImageDraw.Draw(cadre).rounded_rectangle((20, 20, W - 20, H - 20), 22, outline=255, width=3)
     c = np.asarray(cadre, np.float32)[..., None] / 255 * .75
@@ -202,14 +200,15 @@ ARRIVEES = (0, COUCHE_2, COUCHE_3)
 
 def silhouettes(img, masque, ombre, t, en_plus):
     """Les silhouettes à motifs arrivées à l'instant t. Chacune entre en glissant depuis la droite, pousse les
-    précédentes vers la gauche, puis ondule sans arrêt (en_plus : Eris devant elles, une place de plus).
+    précédentes vers la gauche, puis ondule doucement ; immobiles une fois Eris devant elles (en_plus : une place de plus).
     Chaque silhouette jette une ombre sur celle de derrière, ce qui dessine un liseré sombre."""
     for k, a in enumerate(ARRIVEES):
         if t < a: break
         poussee = sum(lisse((t - b) / .25) for b in ARRIVEES[k + 1:] if t >= b) + en_plus
         entree = 420 * (1 - rebond((t - a) / .45))
-        dx = -DX * poussee + entree + 24 * math.sin(2 * math.pi * t / 1.7 + 2.1 * k)
-        dy = 14 * math.sin(2 * math.pi * t / 2.3 + 1.3 * k)
+        onde = 0 if en_plus else 1
+        dx = -DX * poussee + entree + 8 * onde * math.sin(2 * math.pi * t / 1.7 + 2.1 * k)
+        dy = 5 * onde * math.sin(2 * math.pi * t / 2.3 + 1.3 * k)
         m = decaler(masque, dx, dy)
         img = img * (1 - .6 * decaler(ombre, dx - 14, dy)) * (1 - m) + MOTIFS[k] * m
     return img
