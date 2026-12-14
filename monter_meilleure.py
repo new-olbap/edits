@@ -1,6 +1,6 @@
 """Edit « meilleure » : copie de la réf. 13 (le mème « i wonder what's the best game oat 🧐 »), avec Eris, en carré.
 Les concurrentes défilent une par seconde sous la légende rouge sur noir « I WONDER WHAT'S THE BEST WAIFU OAT 🧐 » ;
-sur la dernière, « MY NAME IS » s'écrit mot par mot ; puis la réponse : Eris, titre doré comme une jaquette, et un
+sur la dernière, « MY NAME IS » s'écrit mot par mot ; puis la réponse : Eris, « ERIS GREYRAT » rouge sur noir, et un
 petit montage (bande au centre, écran coupé en deux, encart, fondus). Instants mesurés sur l'original.
 
     python3 monter_meilleure.py sortie.mp4
@@ -21,7 +21,6 @@ SORTIE = sys.argv[1] if len(sys.argv) > 1 else 'meilleure.mp4'
 T, FPS = 1080, 30
 FIN_IMAGE, FIN_MUSIQUE, FIN = 12.96, 13.6, 13.9
 POLICE = '/usr/share/fonts/opentype/inter/Inter-BlackItalic.otf'
-POLICE_TITRE = '/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf'
 POLICE_CARTE = '/usr/share/fonts/opentype/inter/InterDisplay-Black.otf'
 EMOJI = '/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf'
 POLICE_WM = '/usr/share/fonts/opentype/inter/InterDisplay-ExtraBold.otf'
@@ -38,7 +37,7 @@ MONTAGE = [(7.59, 6, 1.1, .03, 'haut'), (7.75, 23, 1, .04, None), (8.46, 18, 1.1
            (9.36, 11, 1.1, .04, 'moitie'), (9.6, 11, 1.1, .04, None), (10.43, 1, 1.2, .05, 'fondu'),
            (10.66, 20, 1.1, .04, None), (11.19, 15, 1.1, .05, None), (11.61, 17, 1.1, .04, None),
            (11.82, 21, 1.1, .04, 'bande_g'), (12.0, 21, 1.15, .04, None)]
-TITRE_T = (7.75, 8.46)  # « ERIS » en lettres dorées, comme le logo d'une jaquette
+TITRE_T = (7.75, 8.46)  # « ERIS GREYRAT » au milieu, rouge sur noir comme le reste du texte
 ENCART = (11.0, 11.19, 15)  # petit carré de l'image suivante, en haut à droite
 VISAGES = {1: (.71, .39), 6: (.50, .40), 11: (.53, .49), 15: (.62, .33), 17: (.52, .19), 18: (.46, .38), 20: (.42, .42),
            21: (.57, .50), 23: (.53, .36)}
@@ -114,21 +113,6 @@ def boite(texte, emoji=None):
     return np.asarray(couche, np.float32)
 
 
-def titre():
-    """« ERIS » en grandes capitales serif dorées, avec une lueur, et « BOREAS GREYRAT » dessous, très espacé."""
-    couche = Image.new('L', (T, T))
-    d = ImageDraw.Draw(couche)
-    f = ImageFont.truetype(POLICE_TITRE, 150)
-    d.text((T / 2, T * .16), 'E R I S', font=f, fill=255, anchor='mm')
-    fp = ImageFont.truetype(POLICE_TITRE, 34)
-    d.text((T / 2, T * .26), '  '.join('BOREAS GREYRAT'), font=fp, fill=230, anchor='mm')
-    a = np.asarray(couche, np.float32) / 255
-    lueur = np.asarray(couche.filter(ImageFilter.GaussianBlur(14)), np.float32) / 255
-    yy = np.mgrid[0:T, 0:T][0].astype(np.float32) / T
-    or_ = np.float32([250, 225, 160]) * (1 - (yy[..., None] - .1) * 1.5) + np.float32([200, 140, 50]) * (yy[..., None] - .1) * 1.5
-    return a[..., None], lueur[..., None], np.clip(or_, 0, 255)
-
-
 def _watermark():
     f = ImageFont.truetype(POLICE_WM, 34)
     m = Image.new('L', (int(f.getlength('@xefixx')) + 40, 70), 0)
@@ -140,7 +124,7 @@ def _watermark():
 
 QUESTION = boite(LEGENDE, '🧐')
 ROUGES = [(t, boite(m)) for t, m in MOTS_ROUGES]
-TITRE_A, TITRE_LUEUR, TITRE_OR = titre()
+TITRE = boite('ERIS GREYRAT')
 WATERMARK = _watermark()
 
 
@@ -186,8 +170,7 @@ def scene(t):
         img = plan_eris(k - 1, t) * (1 - p) + img * p
         img = img * .85 + 30 * math.sin(math.pi * p)
     if TITRE_T[0] <= t < TITRE_T[1]:
-        p = lisse((t - TITRE_T[0]) / .2)
-        img = img * (1 - TITRE_A * p) + TITRE_OR * TITRE_A * p + TITRE_LUEUR * np.float32([255, 170, 60]) * .45 * p
+        img = poser(img, TITRE)
     if ENCART[0] <= t < ENCART[1]:
         img[90:390, 690:990] = eris(ENCART[2], 1.2, 300, 300)
     return img
