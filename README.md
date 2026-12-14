@@ -17,6 +17,8 @@ Montage automatique d'edits vidéo (1080×1080, 60 i/s) à partir d'images et d'
 | `monter_ironie.py` | Légendes « WORST WIFE » / vérité en rouge, coupes en traînées de flou |
 | `monter_silhouettes.py` | Silhouettes à motifs japonais qui s'empilent, puis Eris devant (16:9) |
 | `monter_nebuleuse.py` | Silhouettes à motifs sur une nébuleuse, Eris et son nom en gros, lame qui fonce sur la caméra (16:9) |
+| `monter_panneaux.py` | Grille de panneaux qui se remplissent, puis plans délavés, « BOOM », passages bleu et nuit (carré) |
+| `monter_meilleure.py` | Mème « i wonder what's the best waifu oat 🧐 » : les concurrentes défilent, la réponse est Eris (carré) |
 | `monter_mix.py` | Enchaîne les passages des edits aimés |
 | `animer_image.py` | Anime une image fixe (cheveux dans le vent) |
 

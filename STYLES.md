@@ -107,6 +107,21 @@ Chiffres mesurés : coupes détectées automatiquement (changement de plan), ima
   droite (5,33 s) ; gerbe d'étincelles à 6,43 s ; le **ballon** tourne puis fonce sur la caméra (7,7 s, 16,3 s au
   2e passage). Fondu au noir vers 16,5 s.
 
+### Réf. 12 — edit Rudeus aux panneaux (29 s en carré, puis outro TikTok)
+- Intro en **grille** (0 → 8,8 s) : une bande verticale à gauche, puis au milieu, puis à droite, puis une moitié en
+  haut, une en bas, puis de nouvelles bandes : un panneau remplacé toutes les ~0,8 s, le reste en place.
+- Plans plein écran **délavés** (halo doux), zooms et entrées floues ; **encarts carrés** de l'image suivante au centre.
+- « **BOOM** » en serif noire étroite en haut à gauche, avec des **étincelles** orange (16,17 s).
+- Passage **bleu-vert** (18,07 → 20,7 s), lueur (20,73 s), gros plan sur l'**œil** (21,63 s), passage de **nuit**
+  sombre (22,8 → 26 s), fin au blanc puis au gris puis au noir.
+
+### Réf. 13 — mème « i wonder what's the best game oat 🧐 » (14 s en carré)
+- Jaquettes de jeux qui changent **toutes les secondes** (léger recul à chaque arrivée), sous la légende **verte**
+  en police étroite « i wonder what's the best / game oat 🧐 ».
+- Sur la dernière jaquette, la légende devient « my » → « my name » → « my name is » en **rouge** (6,9 / 7,1 / 7,3 s).
+- La réponse descend du haut (7,59 s) : jaquette d'Elden Ring, puis petit montage (bande au centre, écran coupé en
+  deux, encart, fondus) et noir à 12,96 s.
+
 ### Vidéo de départ (15 s)
 - Mème « LARP » : une image par battement (~0,32 s), montée de 1,4 s puis passage intense.
 
@@ -254,6 +269,18 @@ Retours :
 - v1 : ajouter de petites animations au début, par exemple de petits mouvements des silhouettes.
 - v2 : les silhouettes ondulent un peu (8 px de côté, 5 px vers le bas, chacune à son rythme) et leur motif défile
   lentement, une couche sur deux dans l'autre sens ; elles s'immobilisent une fois Eris devant (leçon de « silhouettes »).
+
+## Edit « panneaux » (copie de la réf. 12) — `monter_panneaux.py`
+
+Son de la réf. 12 dans `medias/panneaux.mp3`, 1080×1080, 29 s. Mêmes instants que l'original : grille de panneaux
+d'Eris, plans délavés, encarts, « BOOM » et étincelles, passages bleu, violet et nuit. Les zooms visent le visage
+(table des visages d'« ironie »). Fin au noir au lieu du blanc ; le passage violet est assombri pour ne pas tirer au blanc.
+
+## Edit « meilleure » (copie de la réf. 13) — `monter_meilleure.py`
+
+Son de la réf. 13 dans `medias/meilleure.mp3`, 1080×1080, 14 s. « i wonder what's the best waifu oat 🧐 » sur
+7 concurrentes (`medias/rivale1.jpg` … `rivale7.jpg`, sinon des cartes avec leur nom : Zero Two, Makima, Rem, Mikasa,
+Marin, Roxy, Sylphiette), « my name is » en rouge, puis la réponse : Eris, « E R I S » doré façon jaquette, montage.
 
 ## Edit « biographie » (copie de la réf. 3) — `monter_biographie.py`
 
