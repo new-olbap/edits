@@ -279,8 +279,9 @@ d'Eris, plans délavés, encarts, « BOOM » et étincelles, passages bleu, viol
 ## Edit « meilleure » (copie de la réf. 13) — `monter_meilleure.py`
 
 Son de la réf. 13 dans `medias/meilleure.mp3`, 1080×1080, 14 s. « i wonder what's the best waifu oat 🧐 » sur
-7 concurrentes (`medias/rivale1.jpg` … `rivale7.jpg`, sinon des cartes avec leur nom : Zero Two, Makima, Rem, Mikasa,
-Marin, Roxy, Sylphiette), « my name is » en rouge, puis la réponse : Eris, « E R I S » doré façon jaquette, montage.
+5 concurrentes envoyées par l'utilisateur (`medias/rivale1.jpg` … `rivale5.jpg` : Zero Two, Rem, Marin, Makima,
+Roxy en dernier ; sans les images, des cartes avec leur nom), une toutes les ~1,5 s, calées sur les battements.
+« my name is » en rouge, puis la réponse : Eris, « E R I S » doré façon jaquette, montage.
 
 ## Edit « biographie » (copie de la réf. 3) — `monter_biographie.py`
 

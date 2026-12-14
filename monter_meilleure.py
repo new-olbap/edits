@@ -6,7 +6,7 @@ petit montage (bande au centre, écran coupé en deux, encart, fondus). Instants
     python3 monter_meilleure.py sortie.mp4
 
 Médias dans medias/ (non versionné) : edit*.jpg, meilleure.mp3 (le son de la réf. 13) et, pour les concurrentes,
-rivale1.jpg … rivale7.jpg (dans l'ordre d'apparition, la plus proche d'Eris en dernier). Sans ces images, chaque
+rivale1.jpg … rivale5.jpg (dans l'ordre d'apparition, la plus proche d'Eris en dernier). Sans ces images, chaque
 concurrente est une carte avec son nom (NOMS_RIVALES).
 """
 import math, subprocess, sys
@@ -27,10 +27,10 @@ EMOJI = '/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf'
 POLICE_WM = '/usr/share/fonts/opentype/inter/InterDisplay-ExtraBold.otf'
 
 LEGENDE = ("i wonder what's the best", 'waifu oat')
-NOMS_RIVALES = ['ZERO TWO', 'MAKIMA', 'REM', 'MIKASA', 'MARIN', 'ROXY', 'SYLPHIETTE']
-COULEURS_CARTES = [(200, 40, 90), (150, 20, 20), (60, 110, 200), (60, 70, 50), (230, 120, 160), (40, 60, 150), (90, 150, 90)]
-# Instants (mesurés sur l'original) : une concurrente par seconde, la dernière plus longue
-RIVALES_T = [0, 1.19, 2.19, 3.19, 4.19, 5.19, 6.19]
+NOMS_RIVALES = ['ZERO TWO', 'REM', 'MARIN', 'MAKIMA', 'ROXY']
+COULEURS_CARTES = [(200, 40, 90), (60, 110, 200), (230, 120, 160), (150, 20, 20), (40, 60, 150)]
+# Instants : l'original change de jaquette chaque seconde (7 jaquettes) ; ici 5 concurrentes, calées sur les battements
+RIVALES_T = [0, 1.19, 2.74, 4.11, 5.83]
 FIN_LEGENDE, MOTS_ROUGES = 6.9, [(6.9, 'my'), (7.1, 'my name'), (7.3, 'my name is')]
 REPONSE = 7.59  # l'image d'Eris descend du haut et recouvre la dernière concurrente
 # Montage de la réponse : (début, image d'Eris, zoom, vitesse du zoom, entrée)
