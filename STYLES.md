@@ -282,6 +282,8 @@ Son de la réf. 13 dans `medias/meilleure.mp3`, 1080×1080, 14 s. « i wonder wh
 5 concurrentes envoyées par l'utilisateur (`medias/rivale1.jpg` … `rivale5.jpg` : Zero Two, Rem, Marin, Makima,
 Roxy en dernier ; sans les images, des cartes avec leur nom), une toutes les ~1,5 s, calées sur les battements.
 « my name is » en rouge, puis la réponse : Eris, « E R I S » doré façon jaquette, montage.
+L'utilisateur préfère quand la vidéo fait **très blanc** (Zero Two, Rem, Marin sur fond clair : on garde). À nuancer
+avec « ironie », où ce qui gênait, c'étaient les passages blancs vides et les gros carrés blancs, pas les images claires.
 
 ## Edit « biographie » (copie de la réf. 3) — `monter_biographie.py`
 
