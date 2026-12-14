@@ -97,14 +97,15 @@ def rivale(k):
 _cartes = {}
 
 
-def boite(texte, emoji=None):
+def boite(texte, emoji=None, taille=34):
     """Légende comme d'habitude (« ironie ») : capitales italiques rouges dans une boîte noire, au centre ; emoji au bout."""
-    f = ImageFont.truetype(POLICE, 34)
-    w, y = f.getlength(texte) + 6 + (40 if emoji else 0), T * .515
+    f = ImageFont.truetype(POLICE, taille)
+    k = taille / 34
+    w, y = f.getlength(texte) + 6 * k + (40 if emoji else 0), T * .515
     couche = Image.new('RGBA', (T, T))
     d = ImageDraw.Draw(couche)
-    d.rectangle((T / 2 - w / 2 - 12, y - 24, T / 2 + w / 2 + 12, y + 22), fill=(10, 10, 10, 255))
-    d.text((T / 2 - w / 2 + 3, y), texte, font=f, fill=(225, 18, 24, 255), anchor='lm')
+    d.rectangle((T / 2 - w / 2 - 12 * k, y - 24 * k, T / 2 + w / 2 + 12 * k, y + 22 * k), fill=(10, 10, 10, 255))
+    d.text((T / 2 - w / 2 + 3 * k, y), texte, font=f, fill=(225, 18, 24, 255), anchor='lm')
     if emoji:
         e = Image.new('RGBA', (140, 140))
         ImageDraw.Draw(e).text((10, 10), emoji, font=ImageFont.truetype(EMOJI, 109), embedded_color=True)
@@ -124,7 +125,7 @@ def _watermark():
 
 QUESTION = boite(LEGENDE, '🧐')
 ROUGES = [(t, boite(m)) for t, m in MOTS_ROUGES]
-TITRE = boite('ERIS GREYRAT')
+TITRE = boite('ERIS GREYRAT', taille=80)
 WATERMARK = _watermark()
 
 
