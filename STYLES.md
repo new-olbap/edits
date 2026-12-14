@@ -284,6 +284,9 @@ Makima, Roxy en dernier ; sans les images, des cartes avec leur nom), une par se
 « my name is » en rouge, puis la réponse : Eris, « E R I S » doré façon jaquette, montage.
 L'utilisateur préfère quand la vidéo fait **très blanc** (Zero Two, Rem, Marin sur fond clair : on garde). À nuancer
 avec « ironie », où ce qui gênait, c'étaient les passages blancs vides et les gros carrés blancs, pas les images claires.
+Retours : pas de légende verte façon TikTok, mais **rouge sur boîte noire comme d'habitude** (style « ironie ») ;
+pas de « grand zoom puis petit zoom » à l'arrivée de chaque concurrente → elle arrive par la droite en poussant la
+précédente (0,15 s), puis avancée lente.
 
 ## Edit « biographie » (copie de la réf. 3) — `monter_biographie.py`
 

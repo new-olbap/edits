@@ -1,6 +1,6 @@
 """Edit « meilleure » : copie de la réf. 13 (le mème « i wonder what's the best game oat 🧐 »), avec Eris, en carré.
-Les concurrentes défilent une par seconde sous la légende verte « i wonder what's the best waifu oat 🧐 » ; sur la
-dernière, « my name is » s'écrit en rouge mot par mot ; puis la réponse : Eris, titre doré comme une jaquette, et un
+Les concurrentes défilent une par seconde sous la légende rouge sur noir « I WONDER WHAT'S THE BEST WAIFU OAT 🧐 » ;
+sur la dernière, « MY NAME IS » s'écrit mot par mot ; puis la réponse : Eris, titre doré comme une jaquette, et un
 petit montage (bande au centre, écran coupé en deux, encart, fondus). Instants mesurés sur l'original.
 
     python3 monter_meilleure.py sortie.mp4
@@ -20,18 +20,18 @@ SON = MEDIAS / 'meilleure.mp3'
 SORTIE = sys.argv[1] if len(sys.argv) > 1 else 'meilleure.mp4'
 T, FPS = 1080, 30
 FIN_IMAGE, FIN_MUSIQUE, FIN = 12.96, 13.6, 13.9
-POLICE = '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+POLICE = '/usr/share/fonts/opentype/inter/Inter-BlackItalic.otf'
 POLICE_TITRE = '/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf'
 POLICE_CARTE = '/usr/share/fonts/opentype/inter/InterDisplay-Black.otf'
 EMOJI = '/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf'
 POLICE_WM = '/usr/share/fonts/opentype/inter/InterDisplay-ExtraBold.otf'
 
-LEGENDE = ("i wonder what's the best", 'waifu oat')
+LEGENDE = "I WONDER WHAT'S THE BEST WAIFU OAT"
 NOMS_RIVALES = ['ZERO TWO', 'REM', 'MARIN', 'NINO', 'ASUKA', 'MAKIMA', 'ROXY']
 COULEURS_CARTES = [(200, 40, 90), (60, 110, 200), (230, 120, 160), (200, 60, 110), (190, 40, 30), (150, 20, 20), (40, 60, 150)]
 # Instants (mesurés sur l'original) : une concurrente par seconde, la dernière plus longue
 RIVALES_T = [0, 1.19, 2.19, 3.19, 4.19, 5.19, 6.19]
-FIN_LEGENDE, MOTS_ROUGES = 6.9, [(6.9, 'my'), (7.1, 'my name'), (7.3, 'my name is')]
+FIN_LEGENDE, MOTS_ROUGES = 6.9, [(6.9, 'MY'), (7.1, 'MY NAME'), (7.3, 'MY NAME IS')]
 REPONSE = 7.59  # l'image d'Eris descend du haut et recouvre la dernière concurrente
 # Montage de la réponse : (début, image d'Eris, zoom, vitesse du zoom, entrée)
 MONTAGE = [(7.59, 6, 1.1, .03, 'haut'), (7.75, 23, 1, .04, None), (8.46, 18, 1.1, .04, 'bande'), (8.73, 18, 1.1, .04, None),
@@ -98,22 +98,19 @@ def rivale(k):
 _cartes = {}
 
 
-def texte(lignes, taille, couleur, contour, ys, emoji_apres=None):
-    """Texte façon TikTok : police étroite (resserrée), contour fin, centré, une ligne par y ; emoji en couleur au bout."""
-    f = ImageFont.truetype(POLICE, taille)
+def boite(texte, emoji=None):
+    """Légende comme d'habitude (« ironie ») : capitales italiques rouges dans une boîte noire, au centre ; emoji au bout."""
+    f = ImageFont.truetype(POLICE, 34)
+    w, y = f.getlength(texte) + 6 + (40 if emoji else 0), T * .515
     couche = Image.new('RGBA', (T, T))
-    for ligne, y in zip(lignes, ys):
-        l = Image.new('RGBA', (int(f.getlength(ligne)) + 40, taille + 40))
-        ImageDraw.Draw(l).text((20, 20), ligne, font=f, fill=couleur, stroke_width=2, stroke_fill=contour)
-        l = l.resize((int(l.width * .8), l.height), Image.LANCZOS)  # resserré, comme une police étroite
-        x = (T - l.width) // 2 - (taille // 2 if emoji_apres and ligne == lignes[-1] else 0)
-        couche.alpha_composite(l, (x, int(y - l.height / 2)))
-        if emoji_apres and ligne == lignes[-1]:
-            fe = ImageFont.truetype(EMOJI, 109)
-            e = Image.new('RGBA', (140, 140))
-            ImageDraw.Draw(e).text((10, 10), emoji_apres, font=fe, embedded_color=True)
-            e = e.crop(e.getbbox()).resize((int(taille * .95),) * 2, Image.LANCZOS)
-            couche.alpha_composite(e, (x + l.width, int(y - e.height / 2)))
+    d = ImageDraw.Draw(couche)
+    d.rectangle((T / 2 - w / 2 - 12, y - 24, T / 2 + w / 2 + 12, y + 22), fill=(10, 10, 10, 255))
+    d.text((T / 2 - w / 2 + 3, y), texte, font=f, fill=(225, 18, 24, 255), anchor='lm')
+    if emoji:
+        e = Image.new('RGBA', (140, 140))
+        ImageDraw.Draw(e).text((10, 10), emoji, font=ImageFont.truetype(EMOJI, 109), embedded_color=True)
+        e = e.crop(e.getbbox()).resize((34, 34), Image.LANCZOS)
+        couche.alpha_composite(e, (int(T / 2 + w / 2 - 36), int(y - 17)))
     return np.asarray(couche, np.float32)
 
 
@@ -141,8 +138,8 @@ def _watermark():
     return np.dstack([np.repeat(net[..., None] * 255, 3, 2), np.maximum(net * .75, np.clip(ombre * 1.5, 0, 1) * .45) * 255])
 
 
-VERT = texte(LEGENDE, 92, (30, 235, 30, 255), (0, 60, 0, 255), (T * .4, T * .57), '🧐')
-ROUGES = [(t, texte([m], 86, (225, 15, 15, 255), (90, 0, 0, 255), [T * .5])) for t, m in MOTS_ROUGES]
+QUESTION = boite(LEGENDE, '🧐')
+ROUGES = [(t, boite(m)) for t, m in MOTS_ROUGES]
 TITRE_A, TITRE_LUEUR, TITRE_OR = titre()
 WATERMARK = _watermark()
 
@@ -153,11 +150,15 @@ def plan_eris(k, t):
 
 
 def scene(t):
-    if t < REPONSE:  # concurrentes : petit recul à chaque arrivée puis avancée lente
+    if t < REPONSE:  # concurrentes : chacune arrive par la droite en poussant la précédente, puis avancée lente
         k = max(j for j, d in enumerate(RIVALES_T) if d <= t)
         d = t - RIVALES_T[k]
-        img = cadre(rivale(k), 1.12 - .1 * lisse(d / .25) + .03 * d)
-        if t < FIN_LEGENDE: return poser(img, VERT)
+        img = cadre(rivale(k), 1.02 + .03 * d)
+        if k and d < .15:
+            x = round(T * (1 - lisse(d / .15)))
+            avant = cadre(rivale(k - 1), 1.02 + .03 * (t - RIVALES_T[k - 1]))
+            img = np.concatenate([avant[:, T - x:], img[:, :T - x]], 1)
+        if t < FIN_LEGENDE: return poser(img, QUESTION)
         return poser(img, [c for tm, c in ROUGES if tm <= t][-1])
     k = max(j for j, m in enumerate(MONTAGE) if m[0] <= t)
     debut, _, _, _, entree = MONTAGE[k]
