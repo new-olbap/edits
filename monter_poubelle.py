@@ -1,5 +1,6 @@
 """Edit « poubelle » : copie de la réf. 14 (le mème « which isekai is better than mushoku tensei »), avec Eris, en carré.
-Eris sous la question « WHICH WAIFU IS BETTER THAN ERIS », noir, puis chaque concurrente avec son nom ; après chacune,
+Eris sous la question « WHICH WAIFU IS BETTER THAN ERIS », noir, puis chaque concurrente avec son nom, puis
+« … IS DEAD » avec une barre noire sur les yeux ; après chacune,
 Eris rit et la carte de la concurrente tombe, avec « -1 », « -2 »… en rouge (l'original : Rudeus jette la jaquette
 à la poubelle). Puis un montage rapide d'Eris. Coup de zoom sur chaque battement, flou de mouvement
 aux coupes, secousse sur « -k ». Légendes rouges sur boîte noire, comme d'habitude. Instants mesurés
@@ -32,6 +33,10 @@ CONCURRENTES = [('rivale1.jpg', 'ZERO TWO', 5.73, 6.6, 7.43), ('rivale6.jpg', 'M
                 ('rivale2.jpg', 'REM', 9.77, 10.43, 10.87), ('rivale3.jpg', 'MARIN', 11.67, 12.1, 12.5),
                 ('rivale7.jpg', 'ROXY', 13.4, 13.77, 14.2)]
 FIN_CONCURRENTES = 15.07
+# Barre noire sur les yeux au 2e plan, quand la légende dit « … IS DEAD » : (centre x, centre y, longueur, épaisseur,
+# en fraction de la largeur de l'image ; angle en degrés), placée à la main pour chaque concurrente
+BARRES = {'rivale1.jpg': (.455, .29, .44, .12, 85), 'rivale6.jpg': (.51, .265, .4, .08, 0), 'rivale2.jpg': (.5, .43, .42, .1, -3),
+          'rivale3.jpg': (.49, .41, .42, .09, 4), 'rivale7.jpg': (.45, .305, .22, .06, 5)}
 MONTAGE = [15.07, 15.5, 15.81, 16.23, 16.49, 16.95, 17.16, 17.79, 18.23]  # montage final, une coupe par battement
 IMAGES_MONTAGE = [8, 18, 20, 11, 4, 6, 17, 1, 13]
 # Battements du son (python3 monter_edit.py --battements medias/poubelle.mp3) : un coup de zoom sur chacun
@@ -51,7 +56,7 @@ def poser(img, rgba):
     return img * (1 - a) + rgba[..., :3] * a
 
 
-_images = {}
+_images, _barrees = {}, {}
 
 
 def charge(nom):
@@ -62,8 +67,20 @@ def charge(nom):
     return _images[nom]
 
 
-def cadre(nom, z, centre=(.5, .4), w=T, h=T):
-    im = charge(nom)
+def barre(nom):
+    """L'image avec une grosse barre noire sur les yeux."""
+    im = charge(nom).copy()
+    cx, cy, l, e, a = BARRES[nom]
+    w = im.width
+    c, s = math.cos(math.radians(a)), math.sin(math.radians(a))
+    pts = [(cx * w + c * u * l * w / 2 - s * v * e * w / 2, cy * im.height + s * u * l * w / 2 + c * v * e * w / 2)
+           for u, v in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+    ImageDraw.Draw(im).polygon(pts, fill=(5, 5, 5))
+    return im
+
+
+def cadre(nom, z, centre=(.5, .4), w=T, h=T, barree=False):
+    im = _barrees.setdefault(nom, barre(nom)) if barree else charge(nom)
     bw = min(im.width, im.height * w / h) / z
     bh = bw * h / w
     x0 = min(max(centre[0] * im.width - bw / 2, 0), im.width - bw)
@@ -165,6 +182,7 @@ def _watermark():
 
 Q = boite(QUESTION)
 NOMS = [boite(n) for _, n, _, _, _ in CONCURRENTES]
+MORTS = [boite(f'{n} IS DEAD') for _, n, _, _, _ in CONCURRENTES]
 CARTES = [carte(f) for f, _, _, _, _ in CONCURRENTES]
 MOINS = [moins(k + 1) for k in range(len(CONCURRENTES))]
 WATERMARK = _watermark()
@@ -180,8 +198,10 @@ def scene(t):
         k = max(j for j, c in enumerate(CONCURRENTES) if c[2] <= t)
         f, _, debut, plan_2, jete = CONCURRENTES[k]
         if t >= jete: return jetee(k, t - jete)
-        z = 1.05 + .04 * (t - debut) if t < plan_2 else 1.5 + .05 * (t - plan_2)  # plan large, puis plus près
-        return poser(cadre(f, z, (.5, .35)), NOMS[k])
+        if t < plan_2: return poser(cadre(f, 1.05 + .04 * (t - debut), (.5, .35)), NOMS[k])
+        # 2e plan, plus près : « … IS DEAD » et la barre noire sur les yeux (yeux au-dessus de la légende)
+        cx, cy = BARRES[f][:2]
+        return poser(cadre(f, 1.5 + .05 * (t - plan_2), (cx, cy + .1), barree=True), MORTS[k])
     j = max(n for n, d in enumerate(MONTAGE) if d <= t)
     return eris(IMAGES_MONTAGE[j], 1.1 + .06 * (t - MONTAGE[j]))
 

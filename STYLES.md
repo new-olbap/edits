@@ -310,6 +310,8 @@ Eris qui rit (edit10), la carte de la concurrente tombe en bas, « -1 »… en r
 Retours : « pas mal, j'aime bien », à rendre plus dynamique → coup de zoom sur chaque battement, flou de mouvement
 de 0,1 s à chaque coupe, la carte arrive d'en bas puis tombe en tournant, « -k » arrive en gros puis se pose, avec
 une petite secousse de l'image.
+Puis « quand il y a marqué is dead, tu barres les yeux » → au 2e plan de chaque rivale, légende « <NOM> IS DEAD » et
+grosse barre noire sur les yeux (positions à la main dans `BARRES`, zoom centré sous la barre).
 
 ## Edit « fisheye » (copie de la réf. 15) — abandonné
 
