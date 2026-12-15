@@ -32,8 +32,8 @@ CONCURRENTES = [('rivale1.jpg', 'ZERO TWO', 5.73, 6.6), ('rivale6.jpg', 'MAKIMA'
 FIN_CONCURRENTES = 15.07
 # Barre noire sur les yeux au 2e plan, quand la légende dit « … IS DEAD » : (centre x, centre y, longueur, épaisseur,
 # en fraction de la largeur de l'image ; angle en degrés), placée à la main pour chaque concurrente
-BARRES = {'rivale1.jpg': (.455, .29, .44, .12, 85), 'rivale6.jpg': (.51, .265, .4, .08, 0), 'rivale2.jpg': (.5, .43, .42, .1, -3),
-          'rivale3.jpg': (.49, .41, .42, .09, 4), 'rivale7.jpg': (.45, .305, .22, .06, 5)}
+BARRES = {'rivale1.jpg': (.455, .29, .52, .18, 85), 'rivale6.jpg': (.51, .265, .48, .13, 0), 'rivale2.jpg': (.5, .42, .52, .16, -3),
+          'rivale3.jpg': (.49, .375, .5, .18, 4), 'rivale7.jpg': (.45, .305, .28, .095, 5)}
 MONTAGE = [15.07, 15.5, 15.81, 16.23, 16.49, 16.95, 17.16, 17.79, 18.23]  # montage final, une coupe par battement
 IMAGES_MONTAGE = [8, 18, 20, 11, 4, 6, 17, 1, 13]
 VISAGES = {1: (.71, .39), 4: (.54, .33), 6: (.50, .40), 8: (.54, .48), 10: (.47, .37), 11: (.53, .49), 13: (.49, .37),

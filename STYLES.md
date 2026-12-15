@@ -316,6 +316,7 @@ Puis « j'aime pas qu'une image pop après, l'animation est nulle, fais juste is
 d'Eris qui rit ni de carte qui tombe ni de « -k » : le plan « IS DEAD » barré reste jusqu'à la concurrente suivante.
 Puis « c'est déjà mieux mais évite de faire trop de zoom » → plus de coup de zoom sur les battements, plan « IS DEAD »
 à peine rapproché (×1,2 au lieu de ×1,5) ; il reste le lent rapprochement et le flou aux coupes.
+Puis « barre mieux les yeux, on doit rien voir des yeux » → barres plus épaisses et plus longues (vérifiées une par une).
 
 ## Edit « fisheye » (copie de la réf. 15) — abandonné
 
