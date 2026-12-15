@@ -128,6 +128,14 @@ Chiffres mesurés : coupes détectées automatiquement (changement de plan), ima
   avec « **-1** », « -2 »… en gros chiffres rouges (7,43 / 9,13 / 10,87 / 12,5 / 14,2 s).
 - Montage rapide de Mushoku Tensei sans texte (15,07 → 18,9 s).
 
+### Réf. 15 — edit de Gyro (JoJo), très clair (15 s en carré)
+- Ouverture en **fish-eye** dans un halo blanc ; des **cartes** (photos penchées bordées de blanc) s'empilent au centre
+  sur le rythme, éclairs blancs, puis les cartes montent en **spirale** et la caméra plonge (2,6 s).
+- Coupes rapides orange avec **flou de zoom** (2,86 → 4,5 s), passages bleu sombre, pile de cartes sur fond bleu flou
+  avec le pseudo en haut (5,83 → 7,33 s), carte violette qui recouvre, gros plan sur l'œil violet, **tourbillon**,
+  retour au fish-eye, action avec **éclats** qui volent (10,4 s).
+- Fin : fond gris sombre où le **pseudo est répété en colonnes**, un **losange** grandit en tournant (13,8 → 15 s).
+
 ### Vidéo de départ (15 s)
 - Mème « LARP » : une image par battement (~0,32 s), montée de 1,4 s puis passage intense.
 
@@ -302,6 +310,12 @@ Eris qui rit (edit10), la carte de la concurrente tombe en bas, « -1 »… en r
 Retours : « pas mal, j'aime bien », à rendre plus dynamique → coup de zoom sur chaque battement, flou de mouvement
 de 0,1 s à chaque coupe, la carte arrive d'en bas puis tombe en tournant, « -k » arrive en gros puis se pose, avec
 une petite secousse de l'image.
+
+## Edit « fisheye » (copie de la réf. 15) — `monter_fisheye.py`
+
+Son de la réf. 15 dans `medias/fisheye.mp3`, 1080×1080, 15,4 s. Mêmes instants que l'original, avec Eris : fish-eye
+et cartes empilées, spirale, flous de zoom, pile de cartes avec « xefixx », passages sombres et violets, tourbillon,
+éclats, losange final sur « xefixx » répété. Éclairs blancs gardés (le très clair plaît).
 
 ## Edit « biographie » (copie de la réf. 3) — `monter_biographie.py`
 
