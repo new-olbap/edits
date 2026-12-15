@@ -312,6 +312,8 @@ de 0,1 s à chaque coupe, la carte arrive d'en bas puis tombe en tournant, « -k
 une petite secousse de l'image.
 Puis « quand il y a marqué is dead, tu barres les yeux » → au 2e plan de chaque rivale, légende « <NOM> IS DEAD » et
 grosse barre noire sur les yeux (positions à la main dans `BARRES`, zoom centré sous la barre).
+Puis « j'aime pas qu'une image pop après, l'animation est nulle, fais juste is dead et barre les yeux » → plus
+d'Eris qui rit ni de carte qui tombe ni de « -k » : le plan « IS DEAD » barré reste jusqu'à la concurrente suivante.
 
 ## Edit « fisheye » (copie de la réf. 15) — abandonné
 
