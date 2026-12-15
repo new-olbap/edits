@@ -314,6 +314,8 @@ Puis « quand il y a marqué is dead, tu barres les yeux » → au 2e plan de ch
 grosse barre noire sur les yeux (positions à la main dans `BARRES`, zoom centré sous la barre).
 Puis « j'aime pas qu'une image pop après, l'animation est nulle, fais juste is dead et barre les yeux » → plus
 d'Eris qui rit ni de carte qui tombe ni de « -k » : le plan « IS DEAD » barré reste jusqu'à la concurrente suivante.
+Puis « c'est déjà mieux mais évite de faire trop de zoom » → plus de coup de zoom sur les battements, plan « IS DEAD »
+à peine rapproché (×1,2 au lieu de ×1,5) ; il reste le lent rapprochement et le flou aux coupes.
 
 ## Edit « fisheye » (copie de la réf. 15) — abandonné
 

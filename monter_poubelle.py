@@ -1,7 +1,7 @@
 """Edit « poubelle » : copie de la réf. 14 (le mème « which isekai is better than mushoku tensei »), avec Eris, en carré.
 Eris sous la question « WHICH WAIFU IS BETTER THAN ERIS », noir, puis chaque concurrente avec son nom, puis
 « … IS DEAD » avec une barre noire sur les yeux jusqu'à la suivante. Puis un montage rapide d'Eris.
-Coup de zoom sur chaque battement, flou de mouvement aux coupes. Légendes rouges sur boîte noire, comme d'habitude. Instants mesurés
+Flou de mouvement aux coupes, peu de zoom. Légendes rouges sur boîte noire, comme d'habitude. Instants mesurés
 sur l'original.
 
     python3 monter_poubelle.py sortie.mp4
@@ -36,9 +36,6 @@ BARRES = {'rivale1.jpg': (.455, .29, .44, .12, 85), 'rivale6.jpg': (.51, .265, .
           'rivale3.jpg': (.49, .41, .42, .09, 4), 'rivale7.jpg': (.45, .305, .22, .06, 5)}
 MONTAGE = [15.07, 15.5, 15.81, 16.23, 16.49, 16.95, 17.16, 17.79, 18.23]  # montage final, une coupe par battement
 IMAGES_MONTAGE = [8, 18, 20, 11, 4, 6, 17, 1, 13]
-# Battements du son (python3 monter_edit.py --battements medias/poubelle.mp3) : un coup de zoom sur chacun
-BATTEMENTS = [.72, 1.88, 5.74, 6.8, 7.45, 8.08, 8.48, 9.22, 9.82, 10.4, 10.82, 11.22, 11.66, 12.1, 12.86, 13.33, 13.79,
-              14.21, 14.61, 15.05, 15.81, 16.23, 16.49, 16.95, 17.16, 17.79, 18.23]
 VISAGES = {1: (.71, .39), 4: (.54, .33), 6: (.50, .40), 8: (.54, .48), 10: (.47, .37), 11: (.53, .49), 13: (.49, .37),
            16: (.62, .30), 17: (.52, .19), 18: (.46, .38), 20: (.42, .42), 21: (.57, .50), 23: (.53, .36)}
 
@@ -105,13 +102,7 @@ def flou_h(a, r):
 
 
 def dynamique(img, t):
-    """Coup de zoom sur chaque battement, flou de mouvement juste après chaque coupe."""
-    b = BATTEMENTS[bisect.bisect_right(BATTEMENTS, t) - 1] if t >= BATTEMENTS[0] else -9
-    z = 1 + .07 * math.exp(-(t - b) / .09)
-    if z > 1.002:
-        c = T / z
-        img = np.asarray(Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)).resize(
-            (T, T), Image.BILINEAR, box=((T - c) / 2, (T - c) / 2, (T + c) / 2, (T + c) / 2)), np.float32)
+    """Flou de mouvement juste après chaque coupe (pas de coup de zoom : « évite de faire trop de zoom »)."""
     coupe = COUPES[bisect.bisect_right(COUPES, t) - 1]
     if t - coupe < .1: img = flou_h(img, 45 * (1 - (t - coupe) / .1))
     return img
@@ -144,7 +135,7 @@ def scene(t):
         if t < plan_2: return poser(cadre(f, 1.05 + .04 * (t - debut), (.5, .35)), NOMS[k])
         # 2e plan, plus près : « … IS DEAD » et la barre noire sur les yeux (yeux au-dessus de la légende)
         cx, cy = BARRES[f][:2]
-        return poser(cadre(f, 1.5 + .05 * (t - plan_2), (cx, cy + .1), barree=True), MORTS[k])
+        return poser(cadre(f, 1.2 + .02 * (t - plan_2), (cx, cy + .1), barree=True), MORTS[k])
     j = max(n for n, d in enumerate(MONTAGE) if d <= t)
     return eris(IMAGES_MONTAGE[j], 1.1 + .06 * (t - MONTAGE[j]))
 
