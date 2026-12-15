@@ -122,6 +122,12 @@ Chiffres mesurés : coupes détectées automatiquement (changement de plan), ima
 - La réponse descend du haut (7,59 s) : jaquette d'Elden Ring, puis petit montage (bande au centre, écran coupé en
   deux, encart, fondus) et noir à 12,96 s.
 
+### Réf. 14 — mème « which isekai is better than mushoku tensei » (19 s en carré)
+- Rudeus sous la question (légende blanche sur boîte noire, 2 lignes), 4 images (0 → 3,7 s), puis noir jusqu'à 5,73 s.
+- Chaque concurrent : 2 plans avec son nom en légende, puis Rudeus qui jette sa **jaquette à la poubelle** sous la neige,
+  avec « **-1** », « -2 »… en gros chiffres rouges (7,43 / 9,13 / 10,87 / 12,5 / 14,2 s).
+- Montage rapide de Mushoku Tensei sans texte (15,07 → 18,9 s).
+
 ### Vidéo de départ (15 s)
 - Mème « LARP » : une image par battement (~0,32 s), montée de 1,4 s puis passage intense.
 
@@ -287,6 +293,12 @@ avec « ironie », où ce qui gênait, c'étaient les passages blancs vides et l
 Retours : pas de légende verte façon TikTok, mais **rouge sur boîte noire comme d'habitude** (style « ironie ») ;
 pas de « grand zoom puis petit zoom » à l'arrivée de chaque concurrente → elle arrive par la droite en poussant la
 précédente (0,15 s), puis avancée lente.
+
+## Edit « poubelle » (copie de la réf. 14) — `monter_poubelle.py`
+
+Son de la réf. 14 dans `medias/poubelle.mp3`, 1080×1080, 19 s. « WHICH WAIFU IS BETTER THAN ERIS » puis 5 concurrentes
+(Zero Two, Makima, Rem, Marin, Roxy : les images de « meilleure »), nom rouge sur noir ; la scène de la poubelle devient
+Eris qui rit (edit10), la carte de la concurrente tombe en bas, « -1 »… en rouge ; montage d'Eris à la fin.
 
 ## Edit « biographie » (copie de la réf. 3) — `monter_biographie.py`
 
