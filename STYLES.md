@@ -136,6 +136,21 @@ Chiffres mesurés : coupes détectées automatiquement (changement de plan), ima
   retour au fish-eye, action avec **éclats** qui volent (10,4 s).
 - Fin : fond gris sombre où le **pseudo est répété en colonnes**, un **losange** grandit en tournant (13,8 → 15 s).
 
+### Réf. 16 — edit à paroles « me and my bro… ching that isekai slay » (Rudeus, 22,5 s, enregistrement d'écran TikTok)
+- Une image par bout de phrase ; les **paroles s'écrivent mot à mot** (« me and my- » → « me and my bro.. »), petite
+  légende blanche à empattements dans une boîte noire, au centre.
+- « best isekai's?? » puis un **compteur** « -3, -4… -24 » sous « so- » : d'autres héros d'isekai défilent, les coupes
+  accélèrent jusqu'à un clignotement de deux images toutes les 0,14 s (11,2 → 13 s), puis « soloed ».
+- 2e moitié : extraits animés, **passage délavé blanc**, une **petite image au centre** annonce le plan suivant
+  (14,85 et 18,6 s), « got soloed », « ching that isekai slay », fin au blanc puis noir.
+
+### Réf. 17 — « As a piece of fiction, what would you rate yourself? » / « What a 10/10 actually looks like » (16 s en carré)
+- 0 → 8 s : des personnages (têtes d'anime sur de vrais corps, fond de studio gris) sous la question en italique blanc ;
+  Rudeus qui juge dans une vignette en haut à gauche ; sous-titres « yup you all look like sh*t », « ahahaha »,
+  « yeah bro you're a 10 bro », « you're the most overrated piece of fiction ever », « but you're a 10? ».
+- 6,83 s : l'image du « vrai 10 » arrive en petit en bas à droite et grandit jusqu'à tout l'écran.
+- 8 → 15,85 s : une image de Rudeus toutes les ~0,3 s, flou aux coupes, « What a 10/10 actually looks like » en bas.
+
 ### Vidéo de départ (15 s)
 - Mème « LARP » : une image par battement (~0,32 s), montée de 1,4 s puis passage intense.
 
@@ -322,6 +337,20 @@ Puis « barre mieux les yeux, on doit rien voir des yeux » → barres plus épa
 
 Fait une fois (fish-eye, cartes empilées, flous de zoom, losange final), l'utilisateur a dit « laisse tomber pour
 celui-là » : script retiré (il reste dans l'historique git, commit 211c1b2).
+
+## Edit « isekai » (copie de la réf. 16) — `monter_isekai.py`
+
+Son de la réf. 16 dans `medias/isekai.mp3`, 1080×1080, 22,9 s. Mêmes paroles et mêmes instants que l'original, mot
+à mot, mais en rouge sur boîte noire (comme d'habitude) et sous le visage (y = 0,6) ; visages recadrés un peu plus
+haut. Compteur « -3 → -24 » pendant « so- », clignotement edit15/edit19, flash blanc à 1,13 s, passage délavé blanc
+(edit3, 14, 8), deux petites images au centre avant le plan suivant, travellings lents, fin au blanc puis noir.
+
+## Edit « note10 » (copie de la réf. 17) — `monter_note10.py`
+
+Son de la réf. 17 dans `medias/note10.mp3`, 1080×1080, 16,4 s. Les rivales (Zero Two, Asuka, Nino, Makima, Marin,
+Rem) sous la question, Eris qui juge en vignette, sous-titres de l'original ; « but you're a 10? » : edit20 arrive en
+petit et grandit jusqu'à tout l'écran ; puis 25 images d'Eris sous « WHAT A 10/10 ACTUALLY LOOKS LIKE ». Tous les
+textes rouges sur boîte noire.
 
 ## Edit « biographie » (copie de la réf. 3) — `monter_biographie.py`
 
