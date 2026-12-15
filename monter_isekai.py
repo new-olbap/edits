@@ -1,12 +1,13 @@
 """Edit « isekai » : copie de la réf. 16 (edit à paroles « me and my bro… ching that isekai slay »), avec Eris, en carré.
 Une image par bout de phrase, les paroles s'écrivent mot à mot dans la légende (rouge sur boîte noire, comme
-d'habitude), un compteur « -3, -4… -24 » pendant « so- … soloed » avec des coupes de plus en plus rapides,
+d'habitude), un compteur « -3, -4… -24 » pendant « so- … soloed » : des personnages d'autres œuvres défilent de plus en
+plus vite, puis Eris « soloed »,
 une petite image qui apparaît au centre avant de prendre tout l'écran, un passage tout blanc, et la fin en blanc
 puis noir. Instants mesurés sur l'original.
 
     python3 monter_isekai.py sortie.mp4
 
-Médias dans medias/ (non versionné) : edit*.jpg et isekai.mp3 (le son de la réf. 16).
+Médias dans medias/ (non versionné) : edit*.jpg, rivale*.jpg (celles de « meilleure ») et isekai.mp3 (le son de la réf. 16).
 """
 import bisect, subprocess, sys
 from pathlib import Path
@@ -24,15 +25,19 @@ POLICE_WM = '/usr/share/fonts/opentype/inter/InterDisplay-ExtraBold.otf'
 
 VISAGES = {1: (.71, .39), 2: (.5, .2), 3: (.55, .14), 4: (.54, .33), 6: (.50, .40), 7: (.36, .24), 8: (.54, .48),
            9: (.33, .31), 10: (.47, .37), 11: (.53, .49), 12: (.41, .22), 13: (.49, .37), 14: (.42, .28), 15: (.62, .33),
-           16: (.62, .30), 17: (.52, .19), 18: (.46, .38), 19: (.34, .52), 20: (.42, .42), 21: (.57, .50), 23: (.53, .36)}
+           16: (.62, .30), 17: (.52, .19), 18: (.46, .38), 19: (.34, .52), 20: (.42, .42), 21: (.57, .50), 23: (.53, .36),
+           'rivale1': (.455, .29), 'rivale2': (.5, .42), 'rivale3': (.49, .375), 'rivale4': (.53, .4), 'rivale5': (.55, .3),
+           'rivale6': (.51, .265)}
+# Personnages d'autres œuvres (celles de « meilleure ») : ce sont elles qui se font « soloed » pendant le compteur
+AUTRES = ['rivale1', 'rivale6', 'rivale2', 'rivale3', 'rivale4', 'rivale5']
 
 # Plans : (début, image, mouvement) ; z = lente avancée sur le visage, p = travelling latéral, b = délavé blanc
 PLANS = [(0, 9, 'z'), (.63, 16, 'z'), (1.37, 2, 'z'), (1.88, 23, 'p'), (2.63, 18, 'z'), (3.23, 14, 'b'),
          (4.5, 10, 'z'), (5.7, 15, 'z'), (6.27, 13, 'z'), (6.8, 21, 'z'),
-         (7.52, 1, 'p'), (7.9, 4, 'p'), (8.1, 17, 'z'), (8.4, 20, 'z'),  # le compteur commence
-         (9.25, 12, 'z'), (9.7, 3, 'z'), (10.2, 7, 'z'), (10.75, 11, 'z')]
-CLIGNOTE = [11.2, 11.35, 11.5, 11.63, 11.77, 11.9, 12.05, 12.2, 12.35, 12.52, 12.65, 12.8, 12.92]  # deux images en alternance
-PLANS += [(d, (15, 19)[k % 2], 'z') for k, d in enumerate(CLIGNOTE)]
+         (7.52, 'rivale1', 'z'), (7.9, 'rivale6', 'z'), (8.1, 'rivale2', 'z'), (8.4, 20, 'z'),  # le compteur commence
+         (9.25, 'rivale3', 'z'), (9.7, 'rivale4', 'z'), (10.2, 'rivale6', 'z'), (10.75, 'rivale5', 'z')]
+CLIGNOTE = [11.2, 11.35, 11.5, 11.63, 11.77, 11.9, 12.05, 12.2, 12.35, 12.52, 12.65, 12.8, 12.92]  # coupes très rapides
+PLANS += [(d, AUTRES[k % len(AUTRES)], 'z') for k, d in enumerate(CLIGNOTE)]
 PLANS += [(13.07, 23, 'z'), (13.55, 6, 'p'), (15.05, 3, 'b'), (15.74, 14, 'b'), (16.34, 8, 'b'), (16.6, 20, 'p'),
           (18.8, 17, 'p'), (19.5, 1, 'z'), (19.9, 4, 'p'), (20.34, 12, 'p'), (21.07, 21, 'z'), (21.5, 20, 'z')]
 PLANS.sort()
@@ -68,9 +73,13 @@ def poser(img, rgba):
 _images = {}
 
 
+def nom_fichier(i):
+    return f'edit{i}.jpg' if isinstance(i, int) else f'{i}.jpg'
+
+
 def charge(i):
     if i not in _images:
-        im = Image.open(MEDIAS / f'edit{i}.jpg').convert('RGB')
+        im = Image.open(MEDIAS / nom_fichier(i)).convert('RGB')
         im.thumbnail((1600, 1600), Image.LANCZOS)
         _images[i] = im
     return _images[i]
@@ -166,7 +175,7 @@ def rendu(n):
 
 
 assert all(PLANS[j][0] < PLANS[j + 1][0] for j in range(len(PLANS) - 1))
-assert all((MEDIAS / f'edit{p[1]}.jpg').exists() for p in PLANS), 'image manquante dans medias/'
+assert all((MEDIAS / nom_fichier(p[1])).exists() for p in PLANS), 'image manquante dans medias/'
 
 if __name__ == '__main__':
     ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{T}x{T}', '-r', str(FPS), '-i', '-',

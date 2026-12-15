@@ -344,6 +344,9 @@ Son de la réf. 16 dans `medias/isekai.mp3`, 1080×1080, 22,9 s. Mêmes paroles 
 à mot, mais en rouge sur boîte noire (comme d'habitude) et sous le visage (y = 0,6) ; visages recadrés un peu plus
 haut. Compteur « -3 → -24 » pendant « so- », clignotement edit15/edit19, flash blanc à 1,13 s, passage délavé blanc
 (edit3, 14, 8), deux petites images au centre avant le plan suivant, travellings lents, fin au blanc puis noir.
+Retour : « pas très bon, il faut des images d'autres œuvres » → pendant le compteur (7,5 → 13 s), ce sont les
+personnages d'autres animés (Zero Two, Makima, Rem, Marin, Nino, Asuka ; pas Roxy, qui vient de Mushoku Tensei) qui
+défilent, comme les autres héros dans l'original ; Eris revient sur « soloed ».
 
 ## Edit « note10 » (copie de la réf. 17) — `monter_note10.py`
 
