@@ -311,11 +311,10 @@ Retours : « pas mal, j'aime bien », à rendre plus dynamique → coup de zoom 
 de 0,1 s à chaque coupe, la carte arrive d'en bas puis tombe en tournant, « -k » arrive en gros puis se pose, avec
 une petite secousse de l'image.
 
-## Edit « fisheye » (copie de la réf. 15) — `monter_fisheye.py`
+## Edit « fisheye » (copie de la réf. 15) — abandonné
 
-Son de la réf. 15 dans `medias/fisheye.mp3`, 1080×1080, 15,4 s. Mêmes instants que l'original, avec Eris : fish-eye
-et cartes empilées, spirale, flous de zoom, pile de cartes avec « xefixx », passages sombres et violets, tourbillon,
-éclats, losange final sur « xefixx » répété. Éclairs blancs gardés (le très clair plaît).
+Fait une fois (fish-eye, cartes empilées, flous de zoom, losange final), l'utilisateur a dit « laisse tomber pour
+celui-là » : script retiré (il reste dans l'historique git, commit 211c1b2).
 
 ## Edit « biographie » (copie de la réf. 3) — `monter_biographie.py`
 
