@@ -1,14 +1,15 @@
 """Edit « poubelle » : copie de la réf. 14 (le mème « which isekai is better than mushoku tensei »), avec Eris, en carré.
 Eris sous la question « WHICH WAIFU IS BETTER THAN ERIS », noir, puis chaque concurrente avec son nom ; après chacune,
 Eris rit et la carte de la concurrente tombe, avec « -1 », « -2 »… en rouge (l'original : Rudeus jette la jaquette
-à la poubelle). Puis un montage rapide d'Eris. Légendes rouges sur boîte noire, comme d'habitude. Instants mesurés
+à la poubelle). Puis un montage rapide d'Eris. Coup de zoom sur chaque battement, flou de mouvement
+aux coupes, secousse sur « -k ». Légendes rouges sur boîte noire, comme d'habitude. Instants mesurés
 sur l'original.
 
     python3 monter_poubelle.py sortie.mp4
 
 Médias dans medias/ (non versionné) : edit*.jpg, rivale*.jpg (celles de « meilleure ») et poubelle.mp3 (le son de la réf. 14).
 """
-import subprocess, sys
+import bisect, math, subprocess, sys
 from pathlib import Path
 from multiprocessing import Pool
 import numpy as np
@@ -33,6 +34,9 @@ CONCURRENTES = [('rivale1.jpg', 'ZERO TWO', 5.73, 6.6, 7.43), ('rivale6.jpg', 'M
 FIN_CONCURRENTES = 15.07
 MONTAGE = [15.07, 15.5, 15.81, 16.23, 16.49, 16.95, 17.16, 17.79, 18.23]  # montage final, une coupe par battement
 IMAGES_MONTAGE = [8, 18, 20, 11, 4, 6, 17, 1, 13]
+# Battements du son (python3 monter_edit.py --battements medias/poubelle.mp3) : un coup de zoom sur chacun
+BATTEMENTS = [.72, 1.88, 5.74, 6.8, 7.45, 8.08, 8.48, 9.22, 9.82, 10.4, 10.82, 11.22, 11.66, 12.1, 12.86, 13.33, 13.79,
+              14.21, 14.61, 15.05, 15.81, 16.23, 16.49, 16.95, 17.16, 17.79, 18.23]
 VISAGES = {1: (.71, .39), 4: (.54, .33), 6: (.50, .40), 8: (.54, .48), 10: (.47, .37), 11: (.53, .49), 13: (.49, .37),
            16: (.62, .30), 17: (.52, .19), 18: (.46, .38), 20: (.42, .42), 21: (.57, .50), 23: (.53, .36)}
 
@@ -101,18 +105,52 @@ def carte(nom):
     return np.asarray(bord, np.float32)
 
 
+def coller(img, rgba, cx, cy):
+    """Pose une image RGBA centrée en (cx, cy), en coupant ce qui dépasse de l'écran."""
+    h, w = rgba.shape[:2]
+    x0, y0 = int(cx - w / 2), int(cy - h / 2)
+    X0, Y0, X1, Y1 = max(x0, 0), max(y0, 0), min(x0 + w, T), min(y0 + h, T)
+    if X0 < X1 and Y0 < Y1:
+        img[Y0:Y1, X0:X1] = poser(img[Y0:Y1, X0:X1], rgba[Y0 - y0:Y1 - y0, X0 - x0:X1 - x0])
+    return img
+
+
 def jetee(k, d):
-    """Eris rit ; la carte de la concurrente est posée à gauche puis tombe, et « -k » apparaît à côté."""
+    """Eris rit ; la carte de la concurrente arrive, puis tombe en tournant ; « -k » apparaît en grossissant."""
     img = eris(RIRE, 1.05 + .03 * d)
-    c = CARTES[k]
-    h, w = c.shape[:2]
-    chute = 0 if d < .5 else 900 * (d - .5) ** 2  # tombe dans la « poubelle » (le bas de l'écran)
-    x, y = 110, int(720 + chute)  # en bas à gauche, sous le visage
-    if y < T:
-        img[y:min(y + h, T), x:x + w] = c[:min(h, T - y)]
+    chute = 0 if d < .45 else 1400 * (d - .45) ** 2  # tombe dans la « poubelle » (le bas de l'écran)
+    angle = 0 if d < .45 else -160 * (d - .45)
+    c = Image.fromarray(CARTES[k].astype(np.uint8)).convert('RGBA').rotate(angle, Image.BILINEAR, expand=True)
+    img = coller(img, np.asarray(c, np.float32), 226, 870 + chute + 300 * (1 - lisse(d / .12)))
     if d >= .3:
-        m = MOINS[k]
-        img[760:760 + m.shape[0], 330:330 + m.shape[1]] = poser(img[760:760 + m.shape[0], 330:330 + m.shape[1]], m)
+        m = Image.fromarray(MOINS[k].astype(np.uint8), 'RGBA')
+        z = 1 + .8 * (1 - lisse((d - .3) / .12))  # « -k » arrive en gros puis se pose
+        m = m.resize((int(m.width * z), int(m.height * z)), Image.BILINEAR)
+        img = coller(img, np.asarray(m, np.float32), 480, 870)
+    return img
+
+
+def flou_h(a, r):
+    """Flou de mouvement horizontal (moyenne glissante sur 2r+1 pixels)."""
+    r = int(r)
+    if r < 1: return a
+    c = np.cumsum(np.pad(a, ((0, 0), (r + 1, r), (0, 0)), mode='edge'), 1, dtype=np.float32)
+    return (c[:, 2 * r + 1:] - c[:, :-2 * r - 1]) / (2 * r + 1)
+
+
+def dynamique(img, t):
+    """Coup de zoom sur chaque battement, flou de mouvement juste après chaque coupe, secousse quand « -k » tombe."""
+    b = BATTEMENTS[bisect.bisect_right(BATTEMENTS, t) - 1] if t >= BATTEMENTS[0] else -9
+    z = 1 + .07 * math.exp(-(t - b) / .09)
+    if z > 1.002:
+        c = T / z
+        img = np.asarray(Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)).resize(
+            (T, T), Image.BILINEAR, box=((T - c) / 2, (T - c) / 2, (T + c) / 2, (T + c) / 2)), np.float32)
+    coupe = COUPES[bisect.bisect_right(COUPES, t) - 1]
+    if t - coupe < .1: img = flou_h(img, 45 * (1 - (t - coupe) / .1))
+    for c in CONCURRENTES:
+        s = t - (c[4] + .3)
+        if 0 <= s < .25: img = np.roll(img, int(18 * math.sin(s * 70) * (1 - s / .25)), axis=1)
     return img
 
 
@@ -130,6 +168,7 @@ NOMS = [boite(n) for _, n, _, _, _ in CONCURRENTES]
 CARTES = [carte(f) for f, _, _, _, _ in CONCURRENTES]
 MOINS = [moins(k + 1) for k in range(len(CONCURRENTES))]
 WATERMARK = _watermark()
+COUPES = sorted([o[0] for o in OUVERTURE] + [NOIR[1]] + [x for c in CONCURRENTES for x in c[2:]] + MONTAGE)
 
 
 def scene(t):
@@ -150,7 +189,7 @@ def scene(t):
 def rendu(n):
     t = n / FPS
     if t >= FIN_IMAGE: return bytes(T * T * 3)
-    img = scene(t)
+    img = dynamique(scene(t), t)
     h, w = WATERMARK.shape[:2]
     img[24:24 + h, T - w - 24:T - 24] = poser(img[24:24 + h, T - w - 24:T - 24], WATERMARK)
     return np.clip(img, 0, 255).astype(np.uint8).tobytes()

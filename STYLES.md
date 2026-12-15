@@ -299,6 +299,9 @@ précédente (0,15 s), puis avancée lente.
 Son de la réf. 14 dans `medias/poubelle.mp3`, 1080×1080, 19 s. « WHICH WAIFU IS BETTER THAN ERIS » puis 5 concurrentes
 (Zero Two, Makima, Rem, Marin, Roxy : les images de « meilleure »), nom rouge sur noir ; la scène de la poubelle devient
 Eris qui rit (edit10), la carte de la concurrente tombe en bas, « -1 »… en rouge ; montage d'Eris à la fin.
+Retours : « pas mal, j'aime bien », à rendre plus dynamique → coup de zoom sur chaque battement, flou de mouvement
+de 0,1 s à chaque coupe, la carte arrive d'en bas puis tombe en tournant, « -k » arrive en gros puis se pose, avec
+une petite secousse de l'image.
 
 ## Edit « biographie » (copie de la réf. 3) — `monter_biographie.py`
 
