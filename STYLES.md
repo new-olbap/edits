@@ -348,7 +348,7 @@ Retour : « pas très bon, il faut des images d'autres œuvres » → pendant le
 personnages d'autres animés (Zero Two, Makima, Rem, Marin, Nino, Asuka ; pas Roxy, qui vient de Mushoku Tensei) qui
 défilent, comme les autres héros dans l'original ; Eris revient sur « soloed ».
 Puis l'utilisateur a envoyé 13 images d'autres œuvres (`medias/autre1…13.jpg`) : ce sont elles qui défilent pendant le
-compteur (les rivales n'y sont plus), et « isekai » est remplacé par « MEDIATALK » dans toutes les paroles.
+compteur (les rivales n'y sont plus), et « isekai » est remplacé par « MEDIATOK » dans toutes les paroles (d'abord écrit MEDIATALK par erreur).
 
 ## Edit « note10 » (copie de la réf. 17) — `monter_note10.py`
 

@@ -50,11 +50,11 @@ PAROLES = [(0, 'ME AND MY-'), (.67, 'ME AND MY BRO..'), (1.0, 'SHOOT THE-'), (1.
            (1.5, 'SHOOT THE OPS LIKE-'), (2.0, 'SHOOT THE OPS LIKE FO-'), (2.5, 'SHOOT THE OPS LIKE FOES..'),
            (3.17, 'LET-'), (3.5, 'LET EM-'), (3.67, 'LET EM KNOW..'), (4.45, '(HEY!)'), (5.0, 'THAT-'),
            (5.17, "THAT I'M ON-"), (5.33, "THAT I'M ON A-"), (5.67, "THAT I'M ON A ROLL.."), (6.3, '(HEY!)'),
-           (6.83, "BEST MEDIATALK'S??"), (7.5, None), (8.63, "HE'S-"), (8.83, "HE'S GETTING-"), (9.3, 'SO-'),
-           (13.07, 'SOLOED'), (13.5, 'CHING-'), (13.83, 'CHING THAT-'), (14.0, 'CHING THAT MEDIATALK-'),
-           (14.5, 'CHING THAT MEDIATALK SLAY'), (14.85, None), (17.67, 'MEDIATALK-'), (18.33, 'MEDIATALK SLAY'), (18.75, None),
+           (6.83, "BEST MEDIATOK'S??"), (7.5, None), (8.63, "HE'S-"), (8.83, "HE'S GETTING-"), (9.3, 'SO-'),
+           (13.07, 'SOLOED'), (13.5, 'CHING-'), (13.83, 'CHING THAT-'), (14.0, 'CHING THAT MEDIATOK-'),
+           (14.5, 'CHING THAT MEDIATOK SLAY'), (14.85, None), (17.67, 'MEDIATOK-'), (18.33, 'MEDIATOK SLAY'), (18.75, None),
            (18.83, 'GOT-'), (19.33, 'GOT SOLOED..'), (19.83, 'GOT-'), (20.33, 'GOT SOLOED'), (20.67, None),
-           (21.0, 'CHING-'), (21.17, 'CHING THAT-'), (21.5, 'CHING THAT MEDIATALK-'), (21.83, 'CHING THAT MEDIATALK SLAY'),
+           (21.0, 'CHING-'), (21.17, 'CHING THAT-'), (21.5, 'CHING THAT MEDIATOK-'), (21.83, 'CHING THAT MEDIATOK SLAY'),
            (22.3, None)]
 # Compteur sous la légende : (instant, n) ; il disparaît entre « -6 » et « so- », et après « soloed »
 COMPTEUR = [(7.52, 3), (7.67, 4), (7.87, 5), (8.1, 6), (8.43, None), (9.25, 7), (9.7, 8), (10.2, 10), (10.75, 11)]
