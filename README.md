@@ -20,7 +20,7 @@ Montage automatique d'edits vidéo (1080×1080, 60 i/s) à partir d'images et d'
 | `monter_panneaux.py` | Grille de panneaux qui se remplissent, puis plans délavés, « BOOM », passages bleu et nuit (carré) |
 | `monter_meilleure.py` | Mème « i wonder what's the best waifu oat 🧐 » : les concurrentes défilent, la réponse est Eris (carré) |
 | `monter_poubelle.py` | Mème « which waifu is better than Eris » : chaque concurrente « IS DEAD », yeux barrés de noir (carré) |
-| `monter_isekai.py` | Edit à paroles « me and my bro… ching that isekai slay », compteur « -3 → -24 » (carré) |
+| `monter_isekai.py` | Edit à paroles « me and my bro… ching that mediatalk slay », compteur « -3 → -24 » (carré) |
 | `monter_note10.py` | Mème « what would you rate yourself? » puis « what a 10/10 actually looks like » (carré) |
 | `monter_mix.py` | Enchaîne les passages des edits aimés |
 | `animer_image.py` | Anime une image fixe (cheveux dans le vent) |

@@ -7,7 +7,7 @@ puis noir. Instants mesurés sur l'original.
 
     python3 monter_isekai.py sortie.mp4
 
-Médias dans medias/ (non versionné) : edit*.jpg, rivale*.jpg (celles de « meilleure ») et isekai.mp3 (le son de la réf. 16).
+Médias dans medias/ (non versionné) : edit*.jpg, autre1…13.jpg (personnages d'autres œuvres) et isekai.mp3 (le son de la réf. 16).
 """
 import bisect, subprocess, sys
 from pathlib import Path
@@ -26,18 +26,19 @@ POLICE_WM = '/usr/share/fonts/opentype/inter/InterDisplay-ExtraBold.otf'
 VISAGES = {1: (.71, .39), 2: (.5, .2), 3: (.55, .14), 4: (.54, .33), 6: (.50, .40), 7: (.36, .24), 8: (.54, .48),
            9: (.33, .31), 10: (.47, .37), 11: (.53, .49), 12: (.41, .22), 13: (.49, .37), 14: (.42, .28), 15: (.62, .33),
            16: (.62, .30), 17: (.52, .19), 18: (.46, .38), 19: (.34, .52), 20: (.42, .42), 21: (.57, .50), 23: (.53, .36),
-           'rivale1': (.455, .29), 'rivale2': (.5, .42), 'rivale3': (.49, .375), 'rivale4': (.53, .4), 'rivale5': (.55, .3),
-           'rivale6': (.51, .265)}
-# Personnages d'autres œuvres (celles de « meilleure ») : ce sont elles qui se font « soloed » pendant le compteur
-AUTRES = ['rivale1', 'rivale6', 'rivale2', 'rivale3', 'rivale4', 'rivale5']
+           'autre1': (.5, .35), 'autre2': (.55, .35), 'autre3': (.5, .43), 'autre4': (.55, .4), 'autre5': (.42, .3),
+           'autre6': (.5, .4), 'autre7': (.55, .22), 'autre8': (.33, .22), 'autre9': (.45, .25), 'autre10': (.5, .4),
+           'autre11': (.6, .4), 'autre12': (.55, .55), 'autre13': (.4, .2)}
+# Personnages d'autres œuvres (envoyés par l'utilisateur) : ce sont eux qui se font « soloed » pendant le compteur
+AUTRES = [f'autre{n}' for n in range(1, 14)]
 
 # Plans : (début, image, mouvement) ; z = lente avancée sur le visage, p = travelling latéral, b = délavé blanc
 PLANS = [(0, 9, 'z'), (.63, 16, 'z'), (1.37, 2, 'z'), (1.88, 23, 'p'), (2.63, 18, 'z'), (3.23, 14, 'b'),
          (4.5, 10, 'z'), (5.7, 15, 'z'), (6.27, 13, 'z'), (6.8, 21, 'z'),
-         (7.52, 'rivale1', 'z'), (7.9, 'rivale6', 'z'), (8.1, 'rivale2', 'z'), (8.4, 20, 'z'),  # le compteur commence
-         (9.25, 'rivale3', 'z'), (9.7, 'rivale4', 'z'), (10.2, 'rivale6', 'z'), (10.75, 'rivale5', 'z')]
+         (7.52, AUTRES[0], 'z'), (7.9, AUTRES[1], 'z'), (8.1, AUTRES[2], 'z'), (8.4, 20, 'z'),  # le compteur commence
+         (9.25, AUTRES[3], 'z'), (9.7, AUTRES[4], 'z'), (10.2, AUTRES[5], 'z'), (10.75, AUTRES[6], 'z')]
 CLIGNOTE = [11.2, 11.35, 11.5, 11.63, 11.77, 11.9, 12.05, 12.2, 12.35, 12.52, 12.65, 12.8, 12.92]  # coupes très rapides
-PLANS += [(d, AUTRES[k % len(AUTRES)], 'z') for k, d in enumerate(CLIGNOTE)]
+PLANS += [(d, AUTRES[(7 + k) % len(AUTRES)], 'z') for k, d in enumerate(CLIGNOTE)]
 PLANS += [(13.07, 23, 'z'), (13.55, 6, 'p'), (15.05, 3, 'b'), (15.74, 14, 'b'), (16.34, 8, 'b'), (16.6, 20, 'p'),
           (18.8, 17, 'p'), (19.5, 1, 'z'), (19.9, 4, 'p'), (20.34, 12, 'p'), (21.07, 21, 'z'), (21.5, 20, 'z')]
 PLANS.sort()
@@ -49,11 +50,11 @@ PAROLES = [(0, 'ME AND MY-'), (.67, 'ME AND MY BRO..'), (1.0, 'SHOOT THE-'), (1.
            (1.5, 'SHOOT THE OPS LIKE-'), (2.0, 'SHOOT THE OPS LIKE FO-'), (2.5, 'SHOOT THE OPS LIKE FOES..'),
            (3.17, 'LET-'), (3.5, 'LET EM-'), (3.67, 'LET EM KNOW..'), (4.45, '(HEY!)'), (5.0, 'THAT-'),
            (5.17, "THAT I'M ON-"), (5.33, "THAT I'M ON A-"), (5.67, "THAT I'M ON A ROLL.."), (6.3, '(HEY!)'),
-           (6.83, "BEST ISEKAI'S??"), (7.5, None), (8.63, "HE'S-"), (8.83, "HE'S GETTING-"), (9.3, 'SO-'),
-           (13.07, 'SOLOED'), (13.5, 'CHING-'), (13.83, 'CHING THAT-'), (14.0, 'CHING THAT ISEKAI-'),
-           (14.5, 'CHING THAT ISEKAI SLAY'), (14.85, None), (17.67, 'ISEKAI-'), (18.33, 'ISEKAI SLAY'), (18.75, None),
+           (6.83, "BEST MEDIATALK'S??"), (7.5, None), (8.63, "HE'S-"), (8.83, "HE'S GETTING-"), (9.3, 'SO-'),
+           (13.07, 'SOLOED'), (13.5, 'CHING-'), (13.83, 'CHING THAT-'), (14.0, 'CHING THAT MEDIATALK-'),
+           (14.5, 'CHING THAT MEDIATALK SLAY'), (14.85, None), (17.67, 'MEDIATALK-'), (18.33, 'MEDIATALK SLAY'), (18.75, None),
            (18.83, 'GOT-'), (19.33, 'GOT SOLOED..'), (19.83, 'GOT-'), (20.33, 'GOT SOLOED'), (20.67, None),
-           (21.0, 'CHING-'), (21.17, 'CHING THAT-'), (21.5, 'CHING THAT ISEKAI-'), (21.83, 'CHING THAT ISEKAI SLAY'),
+           (21.0, 'CHING-'), (21.17, 'CHING THAT-'), (21.5, 'CHING THAT MEDIATALK-'), (21.83, 'CHING THAT MEDIATALK SLAY'),
            (22.3, None)]
 # Compteur sous la légende : (instant, n) ; il disparaît entre « -6 » et « so- », et après « soloed »
 COMPTEUR = [(7.52, 3), (7.67, 4), (7.87, 5), (8.1, 6), (8.43, None), (9.25, 7), (9.7, 8), (10.2, 10), (10.75, 11)]
